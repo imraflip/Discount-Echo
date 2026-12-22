@@ -1,0 +1,26 @@
+{
+  "name": "discount-echo",
+  "private": true,
+  "scripts": {
+    "build": "npm --prefix static/panel run build && npm --prefix static/register run build",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit && tsc -p static/panel/tsconfig.json --noEmit && tsc -p static/register/tsconfig.json --noEmit",
+    "lint": "forge lint",
+    "test:e2e": "playwright test"
+  },
+  "dependencies": {
+    "@forge/api": "^8.0.0",
+    "@forge/events": "^3.0.13",
+    "@forge/llm": "^1.1.2",
+    "@forge/resolver": "^2.0.0",
+    "@forge/sql": "^4.0.13"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.0",
+    "@types/node": "^26.6.12",
+    "fast-check": "^5.0.1",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2",
+    "ws": "^8.23.4"
+  }
+}

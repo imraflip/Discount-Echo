@@ -1,0 +1,72 @@
+{
+  "effectivePrice": "$420.00",
+  "total": "$95,000.00",
+  "lines": [
+    [
+      "Brightwater Logistics",
+      "$55,000.00"
+    ],
+    [
+      "Orrin Media",
+      "$40,000.00"
+    ]
+  ],
+  "obligations": [],
+  "nearMisses": [
+    [
+      "Kestrel Health",
+      "term",
+      "Term out of scope: 12-month deals only"
+    ],
+    [
+      "Lumio Schools",
+      "tolerance",
+      "Inside the 10% tolerance"
+    ],
+    [
+      "Penrose Energy",
+      "not_better",
+      "Already has 1 free month"
+    ],
+    [
+      "Tallis Retail",
+      "inactive",
+      "Customer is lapsed"
+    ],
+    [
+      "Vantage Air",
+      "window",
+      "Window ended 4 months ago"
+    ],
+    [
+      "Merrow Bank",
+      "already_lower",
+      "Their price is already as low or lower, $400.00"
+    ],
+    [
+      "Quill Studio",
+      "segment",
+      "Segment out of scope: SMB only"
+    ],
+    [
+      "Ashby Labs",
+      "region",
+      "Region out of scope: NA only"
+    ],
+    [
+      "Corvid Games",
+      "inactive",
+      "Contract terminated"
+    ],
+    [
+      "Fenwick Legal",
+      "product",
+      "Product out of scope: Insights only"
+    ]
+  ],
+  "lowestSafePrice": {
+    "price": "$480.00",
+    "discountBp": "2000",
+    "met": false
+  }
+}

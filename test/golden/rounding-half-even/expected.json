@@ -1,0 +1,17 @@
+{
+  "effectivePrice": "$420.00",
+  "total": "$40.00",
+  "lines": [
+    [
+      "Sample Works",
+      "$40.00"
+    ]
+  ],
+  "obligations": [],
+  "nearMisses": [],
+  "lowestSafePrice": {
+    "price": "$500.01",
+    "discountBp": "1666",
+    "met": false
+  }
+}

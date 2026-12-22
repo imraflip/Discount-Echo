@@ -1,0 +1,941 @@
+{
+  "deal": {
+    "customerName": "Halden Freight",
+    "segment": "Enterprise",
+    "region": "EMEA",
+    "product": "Core",
+    "listPriceCents": {
+      "$big": "60000"
+    },
+    "discountBp": {
+      "$big": "3000"
+    },
+    "seats": 400,
+    "termMonths": 12,
+    "freeMonths": 0,
+    "paymentDays": 30,
+    "currency": "USD",
+    "ratePpm": {
+      "$big": "1000000"
+    }
+  },
+  "customers": [
+    {
+      "id": "brightwater",
+      "version": 1,
+      "name": "Brightwater Logistics",
+      "segment": "Enterprise",
+      "region": "NA",
+      "status": "active",
+      "ownerName": "Owner of Brightwater Logistics",
+      "currency": "USD",
+      "isDemo": true,
+      "contracts": [
+        {
+          "id": "brightwater-contract",
+          "version": 1,
+          "product": "Core",
+          "seats": 500,
+          "termMonths": 36,
+          "signedOn": "2025-10-22",
+          "freeMonths": 0,
+          "paymentDays": 30,
+          "currency": "USD",
+          "ratePpm": {
+            "$big": "1000000"
+          },
+          "periods": [
+            {
+              "months": 36,
+              "priceCents": {
+                "$big": "48000"
+              }
+            }
+          ],
+          "promises": [
+            {
+              "id": "brightwater-1",
+              "version": 1,
+              "source": "manual",
+              "sourceQuote": null,
+              "kind": "best_price",
+              "scope": {
+                "segments": [
+                  "Enterprise"
+                ],
+                "regions": [
+                  "NA",
+                  "EMEA",
+                  "APAC",
+                  "LATAM"
+                ],
+                "products": [
+                  "Core"
+                ],
+                "minSeats": 250,
+                "maxSeats": null,
+                "termType": "any"
+              },
+              "activeOnly": true,
+              "windowMonths": 36,
+              "toleranceBp": {
+                "$big": "0"
+              },
+              "remedy": "forward",
+              "rebateMonths": 0,
+              "capCents": null,
+              "rounding": "half_up",
+              "stacks": false,
+              "termKey": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kestrel",
+      "version": 1,
+      "name": "Kestrel Health",
+      "segment": "Enterprise",
+      "region": "EMEA",
+      "status": "active",
+      "ownerName": "Owner of Kestrel Health",
+      "currency": "USD",
+      "isDemo": true,
+      "contracts": [
+        {
+          "id": "kestrel-contract",
+          "version": 1,
+          "product": "Core",
+          "seats": 300,
+          "termMonths": 24,
+          "signedOn": "2026-06-22",
+          "freeMonths": 0,
+          "paymentDays": 30,
+          "currency": "USD",
+          "ratePpm": {
+            "$big": "1000000"
+          },
+          "periods": [
+            {
+              "months": 24,
+              "priceCents": {
+                "$big": "45000"
+              }
+            }
+          ],
+          "promises": [
+            {
+              "id": "kestrel-1",
+              "version": 1,
+              "source": "manual",
+              "sourceQuote": null,
+              "kind": "best_price",
+              "scope": {
+                "segments": [
+                  "Enterprise",
+                  "Mid-market"
+                ],
+                "regions": [
+                  "EMEA"
+                ],
+                "products": [
+                  "Core"
+                ],
+                "minSeats": null,
+                "maxSeats": null,
+                "termType": "12-month"
+              },
+              "activeOnly": true,
+              "windowMonths": 0,
+              "toleranceBp": {
+                "$big": "0"
+              },
+              "remedy": "rebate",
+              "rebateMonths": 12,
+              "capCents": {
+                "$big": "1500000"
+              },
+              "rounding": "half_up",
+              "stacks": false,
+              "termKey": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "orrin",
+      "version": 1,
+      "name": "Orrin Media",
+      "segment": "Enterprise",
+      "region": "APAC",
+      "status": "active",
+      "ownerName": "Owner of Orrin Media",
+      "currency": "USD",
+      "isDemo": true,
+      "contracts": [
+        {
+          "id": "orrin-contract",
+          "version": 1,
+          "product": "Core",
+          "seats": 800,
+          "termMonths": 36,
+          "signedOn": "2026-06-22",
+          "freeMonths": 0,
+          "paymentDays": 30,
+          "currency": "USD",
+          "ratePpm": {
+            "$big": "1000000"
+          },
+          "periods": [
+            {
+              "months": 36,
+              "priceCents": {
+                "$big": "44000"
+              }
+            }
+          ],
+          "promises": [
+            {
+              "id": "orrin-1",
+              "version": 1,
+              "source": "manual",
+              "sourceQuote": null,
+              "kind": "best_price",
+              "scope": {
+                "segments": [
+                  "SMB",
+                  "Mid-market",
+                  "Enterprise"
+                ],
+                "regions": [
+                  "NA",
+                  "EMEA",
+                  "APAC",
+                  "LATAM"
+                ],
+                "products": [
+                  "Core"
+                ],
+                "minSeats": 300,
+                "maxSeats": null,
+                "termType": "any"
+              },
+              "activeOnly": true,
+              "windowMonths": 0,
+              "toleranceBp": {
+                "$big": "200"
+              },
+              "remedy": "forward",
+              "rebateMonths": 0,
+              "capCents": null,
+              "rounding": "half_up",
+              "stacks": false,
+              "termKey": null
+            },
+            {
+              "id": "orrin-2",
+              "version": 1,
+              "source": "manual",
+              "sourceQuote": null,
+              "kind": "best_price",
+              "scope": {
+                "segments": [
+                  "SMB",
+                  "Mid-market",
+                  "Enterprise"
+                ],
+                "regions": [
+                  "NA",
+                  "EMEA",
+                  "APAC",
+                  "LATAM"
+                ],
+                "products": [
+                  "Core"
+                ],
+                "minSeats": 300,
+                "maxSeats": null,
+                "termType": "any"
+              },
+              "activeOnly": true,
+              "windowMonths": 0,
+              "toleranceBp": {
+                "$big": "200"
+              },
+              "remedy": "rebate",
+              "rebateMonths": 12,
+              "capCents": {
+                "$big": "1000000"
+              },
+              "rounding": "half_up",
+              "stacks": false,
+              "termKey": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lumio",
+      "version": 1,
+      "name": "Lumio Schools",
+      "segment": "Enterprise",
+      "region": "EMEA",
+      "status": "active",
+      "ownerName": "Owner of Lumio Schools",
+      "currency": "EUR",
+      "isDemo": true,
+      "contracts": [
+        {
+          "id": "lumio-contract",
+          "version": 1,
+          "product": "Core",
+          "seats": 100,
+          "termMonths": 24,
+          "signedOn": "2025-12-22",
+          "freeMonths": 0,
+          "paymentDays": 30,
+          "currency": "EUR",
+          "ratePpm": {
+            "$big": "1080000"
+          },
+          "periods": [
+            {
+              "months": 24,
+              "priceCents": {
+                "$big": "41000"
+              }
+            }
+          ],
+          "promises": [
+            {
+              "id": "lumio-1",
+              "version": 1,
+              "source": "manual",
+              "sourceQuote": null,
+              "kind": "best_price",
+              "scope": {
+                "segments": [
+                  "Enterprise"
+                ],
+                "regions": [
+                  "EMEA"
+                ],
+                "products": [
+                  "Core"
+                ],
+                "minSeats": null,
+                "maxSeats": null,
+                "termType": "any"
+              },
+              "activeOnly": true,
+              "windowMonths": 0,
+              "toleranceBp": {
+                "$big": "1000"
+              },
+              "remedy": "forward",
+              "rebateMonths": 0,
+              "capCents": null,
+              "rounding": "half_up",
+              "stacks": false,
+              "termKey": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "penrose",
+      "version": 1,
+      "name": "Penrose Energy",
+      "segment": "Enterprise",
+      "region": "EMEA",
+      "status": "active",
+      "ownerName": "Owner of Penrose Energy",
+      "currency": "USD",
+      "isDemo": true,
+      "contracts": [
+        {
+          "id": "penrose-contract",
+          "version": 1,
+          "product": "Core",
+          "seats": 250,
+          "termMonths": 24,
+          "signedOn": "2026-06-22",
+          "freeMonths": 1,
+          "paymentDays": 30,
+          "currency": "USD",
+          "ratePpm": {
+            "$big": "1000000"
+          },
+          "periods": [
+            {
+              "months": 24,
+              "priceCents": {
+                "$big": "45600"
+              }
+            }
+          ],
+          "promises": [
+            {
+              "id": "penrose-1",
+              "version": 1,
+              "source": "manual",
+              "sourceQuote": null,
+              "kind": "terms_match",
+              "scope": {
+                "segments": [
+                  "Enterprise"
+                ],
+                "regions": [
+                  "EMEA"
+                ],
+                "products": [
+                  "Core"
+                ],
+                "minSeats": null,
+                "maxSeats": null,
+                "termType": "any"
+              },
+              "activeOnly": true,
+              "windowMonths": 0,
+              "toleranceBp": {
+                "$big": "0"
+              },
+              "remedy": "forward",
+              "rebateMonths": 0,
+              "capCents": null,
+              "rounding": "half_up",
+              "stacks": false,
+              "termKey": "free_months"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tallis",
+      "version": 1,
+      "name": "Tallis Retail",
+      "segment": "Enterprise",
+      "region": "NA",
+      "status": "lapsed",
+      "ownerName": "Owner of Tallis Retail",
+      "currency": "USD",
+      "isDemo": true,
+      "contracts": [
+        {
+          "id": "tallis-contract",
+          "version": 1,
+          "product": "Core",
+          "seats": 200,
+          "termMonths": 24,
+          "signedOn": "2026-02-22",
+          "freeMonths": 0,
+          "paymentDays": 30,
+          "currency": "USD",
+          "ratePpm": {
+            "$big": "1000000"
+          },
+          "periods": [
+            {
+              "months": 24,
+              "priceCents": {
+                "$big": "47000"
+              }
+            }
+          ],
+          "promises": [
+            {
+              "id": "tallis-1",
+              "version": 1,
+              "source": "manual",
+              "sourceQuote": null,
+              "kind": "best_price",
+              "scope": {
+                "segments": [
+                  "SMB",
+                  "Mid-market",
+                  "Enterprise"
+                ],
+                "regions": [
+                  "NA",
+                  "EMEA",
+                  "APAC",
+                  "LATAM"
+                ],
+                "products": [
+                  "Core"
+                ],
+                "minSeats": null,
+                "maxSeats": null,
+                "termType": "any"
+              },
+              "activeOnly": true,
+              "windowMonths": 0,
+              "toleranceBp": {
+                "$big": "0"
+              },
+              "remedy": "forward",
+              "rebateMonths": 0,
+              "capCents": null,
+              "rounding": "half_up",
+              "stacks": false,
+              "termKey": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vantage",
+      "version": 1,
+      "name": "Vantage Air",
+      "segment": "Enterprise",
+      "region": "NA",
+      "status": "active",
+      "ownerName": "Owner of Vantage Air",
+      "currency": "USD",
+      "isDemo": true,
+      "contracts": [
+        {
+          "id": "vantage-contract",
+          "version": 1,
+          "product": "Core",
+          "seats": 600,
+          "termMonths": 48,
+          "signedOn": "2023-08-22",
+          "freeMonths": 0,
+          "paymentDays": 30,
+          "currency": "USD",
+          "ratePpm": {
+            "$big": "1000000"
+          },
+          "periods": [
+            {
+              "months": 48,
+              "priceCents": {
+                "$big": "46500"
+              }
+            }
+          ],
+          "promises": [
+            {
+              "id": "vantage-1",
+              "version": 1,
+              "source": "manual",
+              "sourceQuote": null,
+              "kind": "best_price",
+              "scope": {
+                "segments": [
+                  "SMB",
+                  "Mid-market",
+                  "Enterprise"
+                ],
+                "regions": [
+                  "NA",
+                  "EMEA",
+                  "APAC",
+                  "LATAM"
+                ],
+                "products": [
+                  "Core"
+                ],
+                "minSeats": null,
+                "maxSeats": null,
+                "termType": "any"
+              },
+              "activeOnly": true,
+              "windowMonths": 36,
+              "toleranceBp": {
+                "$big": "0"
+              },
+              "remedy": "forward",
+              "rebateMonths": 0,
+              "capCents": null,
+              "rounding": "half_up",
+              "stacks": false,
+              "termKey": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "merrow",
+      "version": 1,
+      "name": "Merrow Bank",
+      "segment": "Enterprise",
+      "region": "EMEA",
+      "status": "active",
+      "ownerName": "Owner of Merrow Bank",
+      "currency": "USD",
+      "isDemo": true,
+      "contracts": [
+        {
+          "id": "merrow-contract",
+          "version": 1,
+          "product": "Core",
+          "seats": 350,
+          "termMonths": 24,
+          "signedOn": "2025-12-22",
+          "freeMonths": 0,
+          "paymentDays": 30,
+          "currency": "USD",
+          "ratePpm": {
+            "$big": "1000000"
+          },
+          "periods": [
+            {
+              "months": 24,
+              "priceCents": {
+                "$big": "40000"
+              }
+            }
+          ],
+          "promises": [
+            {
+              "id": "merrow-1",
+              "version": 1,
+              "source": "manual",
+              "sourceQuote": null,
+              "kind": "best_price",
+              "scope": {
+                "segments": [
+                  "Enterprise"
+                ],
+                "regions": [
+                  "EMEA"
+                ],
+                "products": [
+                  "Core"
+                ],
+                "minSeats": null,
+                "maxSeats": null,
+                "termType": "any"
+              },
+              "activeOnly": true,
+              "windowMonths": 0,
+              "toleranceBp": {
+                "$big": "0"
+              },
+              "remedy": "forward",
+              "rebateMonths": 0,
+              "capCents": null,
+              "rounding": "half_up",
+              "stacks": false,
+              "termKey": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "quill",
+      "version": 1,
+      "name": "Quill Studio",
+      "segment": "SMB",
+      "region": "NA",
+      "status": "active",
+      "ownerName": "Owner of Quill Studio",
+      "currency": "USD",
+      "isDemo": true,
+      "contracts": [
+        {
+          "id": "quill-contract",
+          "version": 1,
+          "product": "Core",
+          "seats": 20,
+          "termMonths": 12,
+          "signedOn": "2026-09-22",
+          "freeMonths": 0,
+          "paymentDays": 30,
+          "currency": "USD",
+          "ratePpm": {
+            "$big": "1000000"
+          },
+          "periods": [
+            {
+              "months": 12,
+              "priceCents": {
+                "$big": "56000"
+              }
+            }
+          ],
+          "promises": [
+            {
+              "id": "quill-1",
+              "version": 1,
+              "source": "manual",
+              "sourceQuote": null,
+              "kind": "best_price",
+              "scope": {
+                "segments": [
+                  "SMB"
+                ],
+                "regions": [
+                  "NA",
+                  "EMEA",
+                  "APAC",
+                  "LATAM"
+                ],
+                "products": [
+                  "Core"
+                ],
+                "minSeats": null,
+                "maxSeats": null,
+                "termType": "any"
+              },
+              "activeOnly": true,
+              "windowMonths": 0,
+              "toleranceBp": {
+                "$big": "0"
+              },
+              "remedy": "forward",
+              "rebateMonths": 0,
+              "capCents": null,
+              "rounding": "half_up",
+              "stacks": false,
+              "termKey": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ashby",
+      "version": 1,
+      "name": "Ashby Labs",
+      "segment": "Enterprise",
+      "region": "NA",
+      "status": "active",
+      "ownerName": "Owner of Ashby Labs",
+      "currency": "USD",
+      "isDemo": true,
+      "contracts": [
+        {
+          "id": "ashby-contract",
+          "version": 1,
+          "product": "Core",
+          "seats": 400,
+          "termMonths": 36,
+          "signedOn": "2026-07-22",
+          "freeMonths": 0,
+          "paymentDays": 30,
+          "currency": "USD",
+          "ratePpm": {
+            "$big": "1000000"
+          },
+          "periods": [
+            {
+              "months": 12,
+              "priceCents": {
+                "$big": "30000"
+              }
+            },
+            {
+              "months": 12,
+              "priceCents": {
+                "$big": "60000"
+              }
+            },
+            {
+              "months": 12,
+              "priceCents": {
+                "$big": "60000"
+              }
+            }
+          ],
+          "promises": [
+            {
+              "id": "ashby-1",
+              "version": 1,
+              "source": "manual",
+              "sourceQuote": null,
+              "kind": "best_price",
+              "scope": {
+                "segments": [
+                  "SMB",
+                  "Mid-market",
+                  "Enterprise"
+                ],
+                "regions": [
+                  "NA"
+                ],
+                "products": [
+                  "Core"
+                ],
+                "minSeats": null,
+                "maxSeats": null,
+                "termType": "any"
+              },
+              "activeOnly": true,
+              "windowMonths": 0,
+              "toleranceBp": {
+                "$big": "0"
+              },
+              "remedy": "forward",
+              "rebateMonths": 0,
+              "capCents": null,
+              "rounding": "half_up",
+              "stacks": false,
+              "termKey": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "corvid",
+      "version": 1,
+      "name": "Corvid Games",
+      "segment": "Mid-market",
+      "region": "LATAM",
+      "status": "terminated",
+      "ownerName": "Owner of Corvid Games",
+      "currency": "USD",
+      "isDemo": true,
+      "contracts": [
+        {
+          "id": "corvid-contract",
+          "version": 1,
+          "product": "Core",
+          "seats": 80,
+          "termMonths": 24,
+          "signedOn": "2025-09-22",
+          "freeMonths": 0,
+          "paymentDays": 30,
+          "currency": "USD",
+          "ratePpm": {
+            "$big": "1000000"
+          },
+          "periods": [
+            {
+              "months": 24,
+              "priceCents": {
+                "$big": "43000"
+              }
+            }
+          ],
+          "promises": [
+            {
+              "id": "corvid-1",
+              "version": 1,
+              "source": "manual",
+              "sourceQuote": null,
+              "kind": "best_price",
+              "scope": {
+                "segments": [
+                  "SMB",
+                  "Mid-market",
+                  "Enterprise"
+                ],
+                "regions": [
+                  "NA",
+                  "EMEA",
+                  "APAC",
+                  "LATAM"
+                ],
+                "products": [
+                  "Core"
+                ],
+                "minSeats": null,
+                "maxSeats": null,
+                "termType": "any"
+              },
+              "activeOnly": true,
+              "windowMonths": 0,
+              "toleranceBp": {
+                "$big": "0"
+              },
+              "remedy": "forward",
+              "rebateMonths": 0,
+              "capCents": null,
+              "rounding": "half_up",
+              "stacks": false,
+              "termKey": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fenwick",
+      "version": 1,
+      "name": "Fenwick Legal",
+      "segment": "Enterprise",
+      "region": "EMEA",
+      "status": "active",
+      "ownerName": "Owner of Fenwick Legal",
+      "currency": "USD",
+      "isDemo": true,
+      "contracts": [
+        {
+          "id": "fenwick-contract",
+          "version": 1,
+          "product": "Insights",
+          "seats": 150,
+          "termMonths": 24,
+          "signedOn": "2026-03-22",
+          "freeMonths": 0,
+          "paymentDays": 30,
+          "currency": "USD",
+          "ratePpm": {
+            "$big": "1000000"
+          },
+          "periods": [
+            {
+              "months": 24,
+              "priceCents": {
+                "$big": "12000"
+              }
+            }
+          ],
+          "promises": [
+            {
+              "id": "fenwick-1",
+              "version": 1,
+              "source": "manual",
+              "sourceQuote": null,
+              "kind": "best_price",
+              "scope": {
+                "segments": [
+                  "SMB",
+                  "Mid-market",
+                  "Enterprise"
+                ],
+                "regions": [
+                  "NA",
+                  "EMEA",
+                  "APAC",
+                  "LATAM"
+                ],
+                "products": [
+                  "Insights"
+                ],
+                "minSeats": null,
+                "maxSeats": null,
+                "termType": "any"
+              },
+              "activeOnly": true,
+              "windowMonths": 0,
+              "toleranceBp": {
+                "$big": "0"
+              },
+              "remedy": "forward",
+              "rebateMonths": 0,
+              "capCents": null,
+              "rounding": "half_up",
+              "stacks": false,
+              "termKey": null
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "baseCurrency": "USD",
+  "today": "2026-12-22"
+}

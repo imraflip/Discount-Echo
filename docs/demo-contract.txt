@@ -1,0 +1,25 @@
+SIDE LETTER TO THE SUBSCRIPTION AGREEMENT
+This is a made-up document for demonstration. The companies in it do not exist.
+
+Between: Halvorsen Software ("the Supplier") and Penrose Energy ("the Customer")
+
+1. Purpose
+This letter adds to the subscription agreement between the parties for 250 seats of the Core product. If the two documents disagree, this letter applies.
+
+2. Confidentiality
+Each party will keep the terms of this letter confidential, except where the law requires it to disclose them.
+
+3. Pricing assurance
+If, at any time during the term of the agreement, the Supplier sells Core to another Enterprise customer in EMEA at a lower effective annual price per seat, the Supplier will lower the Customer's price to match for the rest of the term.
+
+4. Support
+The Supplier will answer support requests within one business day. Support is provided in English.
+
+5. Payment terms
+If the Supplier gives another Enterprise customer in EMEA who buys Core more days to pay an invoice than the Customer has, the Supplier will give the Customer the same number of payment days.
+
+6. Notices
+Notices under this letter must be sent by email to the contacts named in the agreement.
+
+7. General
+This letter may be changed only in writing, signed by both parties. It ends when the agreement ends.

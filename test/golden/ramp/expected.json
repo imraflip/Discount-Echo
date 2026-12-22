@@ -1,0 +1,17 @@
+{
+  "effectivePrice": "$420.00",
+  "total": "$82,666.67",
+  "lines": [
+    [
+      "Ashby Labs",
+      "$82,666.67"
+    ]
+  ],
+  "obligations": [],
+  "nearMisses": [],
+  "lowestSafePrice": {
+    "price": "$500.00",
+    "discountBp": "1666",
+    "met": false
+  }
+}

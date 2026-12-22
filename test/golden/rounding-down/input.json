@@ -1,0 +1,100 @@
+{
+  "deal": {
+    "customerName": "Halden Freight",
+    "segment": "Enterprise",
+    "region": "EMEA",
+    "product": "Core",
+    "listPriceCents": {
+      "$big": "60000"
+    },
+    "discountBp": {
+      "$big": "3000"
+    },
+    "seats": 400,
+    "termMonths": 12,
+    "freeMonths": 0,
+    "paymentDays": 30,
+    "currency": "USD",
+    "ratePpm": {
+      "$big": "1000000"
+    }
+  },
+  "customers": [
+    {
+      "id": "sample",
+      "version": 1,
+      "name": "Sample Works",
+      "segment": "Enterprise",
+      "region": "NA",
+      "status": "active",
+      "ownerName": "Owner of Sample Works",
+      "currency": "USD",
+      "isDemo": true,
+      "contracts": [
+        {
+          "id": "sample-contract",
+          "version": 1,
+          "product": "Core",
+          "seats": 1,
+          "termMonths": 24,
+          "signedOn": "2026-06-22",
+          "freeMonths": 0,
+          "paymentDays": 30,
+          "currency": "USD",
+          "ratePpm": {
+            "$big": "1000000"
+          },
+          "periods": [
+            {
+              "months": 24,
+              "priceCents": {
+                "$big": "50001"
+              }
+            }
+          ],
+          "promises": [
+            {
+              "id": "s1",
+              "version": 1,
+              "source": "manual",
+              "sourceQuote": null,
+              "kind": "best_price",
+              "scope": {
+                "segments": [
+                  "SMB",
+                  "Mid-market",
+                  "Enterprise"
+                ],
+                "regions": [
+                  "NA",
+                  "EMEA",
+                  "APAC",
+                  "LATAM"
+                ],
+                "products": [
+                  "Core"
+                ],
+                "minSeats": null,
+                "maxSeats": null,
+                "termType": "any"
+              },
+              "activeOnly": true,
+              "windowMonths": 0,
+              "toleranceBp": {
+                "$big": "0"
+              },
+              "remedy": "rebate",
+              "rebateMonths": 6,
+              "capCents": null,
+              "rounding": "down",
+              "stacks": false,
+              "termKey": null
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "baseCurrency": "USD",
+  "today": "2026-12-22"
+}

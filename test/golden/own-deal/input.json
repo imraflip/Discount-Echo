@@ -1,0 +1,98 @@
+{
+  "deal": {
+    "customerName": "  brightwater LOGISTICS ",
+    "segment": "Enterprise",
+    "region": "EMEA",
+    "product": "Core",
+    "listPriceCents": {
+      "$big": "60000"
+    },
+    "discountBp": {
+      "$big": "3000"
+    },
+    "seats": 400,
+    "termMonths": 12,
+    "freeMonths": 0,
+    "paymentDays": 30,
+    "currency": "USD",
+    "ratePpm": {
+      "$big": "1000000"
+    }
+  },
+  "customers": [
+    {
+      "id": "brightwater",
+      "version": 1,
+      "name": "Brightwater Logistics",
+      "segment": "Enterprise",
+      "region": "NA",
+      "status": "active",
+      "ownerName": "Owner of Brightwater Logistics",
+      "currency": "USD",
+      "isDemo": true,
+      "contracts": [
+        {
+          "id": "brightwater-contract",
+          "version": 1,
+          "product": "Core",
+          "seats": 500,
+          "termMonths": 36,
+          "signedOn": "2025-10-22",
+          "freeMonths": 0,
+          "paymentDays": 30,
+          "currency": "USD",
+          "ratePpm": {
+            "$big": "1000000"
+          },
+          "periods": [
+            {
+              "months": 36,
+              "priceCents": {
+                "$big": "48000"
+              }
+            }
+          ],
+          "promises": [
+            {
+              "id": "brightwater-1",
+              "version": 1,
+              "source": "manual",
+              "sourceQuote": null,
+              "kind": "best_price",
+              "scope": {
+                "segments": [
+                  "Enterprise"
+                ],
+                "regions": [
+                  "NA",
+                  "EMEA",
+                  "APAC",
+                  "LATAM"
+                ],
+                "products": [
+                  "Core"
+                ],
+                "minSeats": 250,
+                "maxSeats": null,
+                "termType": "any"
+              },
+              "activeOnly": true,
+              "windowMonths": 36,
+              "toleranceBp": {
+                "$big": "0"
+              },
+              "remedy": "forward",
+              "rebateMonths": 0,
+              "capCents": null,
+              "rounding": "half_up",
+              "stacks": false,
+              "termKey": null
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "baseCurrency": "USD",
+  "today": "2026-12-22"
+}

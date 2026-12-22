@@ -1,0 +1,75 @@
+modules:
+  jira:issuePanel:
+    - key: discount-echo-panel
+      resource: panel/entry
+      resolver:
+        function: panel-resolver
+      viewportSize: large
+      title: Discount Echo
+      icon: https://developer.atlassian.com/platform/forge/images/issue-panel-icon.svg
+  jira:projectPage:
+    - key: discount-echo-register
+      resource: register
+      resolver:
+        function: register-resolver
+      layout: blank
+      title: Discount Echo
+  jira:workflowValidator:
+    - key: discount-echo-check
+      name: Discount Echo approval check
+      description: Refuses the move when a deal owes other customers money or terms that no finance approver has acknowledged.
+      function: check
+  sql:
+    - key: main
+      engine: mysql
+  llm:
+    - key: discount-echo-llm
+      model:
+        - claude
+  trigger:
+    - key: migrate-trigger
+      function: migrate-trigger-fn
+      events:
+        - avi:forge:installed:app
+        - avi:forge:upgraded:app
+  consumer:
+    - key: migrate-consumer
+      queue: migrate-queue
+      function: migrate
+    - key: read-contract
+      queue: read-contract-queue
+      function: read-contract-fn
+  function:
+    - key: panel-resolver
+      handler: index.panelHandler
+    - key: register-resolver
+      handler: index.registerHandler
+    - key: check
+      handler: index.approvalCheckHandler
+    - key: migrate-trigger-fn
+      handler: index.migrateTriggerHandler
+    - key: migrate
+      handler: index.migrateConsumerHandler
+      timeoutSeconds: 300
+    - key: read-contract-fn
+      handler: index.readContractHandler
+      timeoutSeconds: 240
+resources:
+  - key: panel
+    path: static/panel/build
+    entry:
+      entry: discount-echo-panel.html
+  - key: register
+    path: static/register/build
+permissions:
+  scopes:
+    - read:jira-work
+    - write:jira-work
+    - read:jira-user
+    - storage:app
+app:
+  runtime:
+    name: nodejs26.x
+    memoryMB: 256
+    architecture: arm64
+  id: ari:cloud:ecosystem::app/16777873-19f3-47a9-8fac-377b4cf80f13

@@ -1,0 +1,11 @@
+node_modules/
+.idea/
+
+/.forge/
+
+# Build output, test reports and local settings
+static/*/build/
+test-results/
+playwright-report/
+coverage/
+.env

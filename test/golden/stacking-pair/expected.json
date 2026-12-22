@@ -1,0 +1,17 @@
+{
+  "effectivePrice": "$420.00",
+  "total": "$50,000.00",
+  "lines": [
+    [
+      "Orrin Media",
+      "$50,000.00"
+    ]
+  ],
+  "obligations": [],
+  "nearMisses": [],
+  "lowestSafePrice": {
+    "price": "$431.20",
+    "discountBp": "2813",
+    "met": false
+  }
+}

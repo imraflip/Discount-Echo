@@ -1,0 +1,14 @@
+{
+  "effectivePrice": "$420.00",
+  "total": "$0.00",
+  "lines": [],
+  "obligations": [],
+  "nearMisses": [
+    [
+      "Brightwater Logistics",
+      "own_deal",
+      "This is their own deal"
+    ]
+  ],
+  "lowestSafePrice": null
+}

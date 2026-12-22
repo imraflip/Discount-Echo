@@ -1,0 +1,360 @@
+.panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: var(--ds-space-150);
+  padding: var(--ds-space-050);
+}
+
+/* The drawer and the panel share one cell, so the frame grows to fit the taller one. */
+.layers {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.layers > * {
+  grid-area: 1 / 1;
+}
+
+.total {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-100);
+  font: var(--ds-font-heading-medium);
+}
+
+.total-owed {
+  justify-self: start;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ds-text-danger);
+  text-align: start;
+  cursor: pointer;
+}
+
+.total-owed:hover {
+  text-decoration: underline;
+}
+
+.total-calm,
+.calm {
+  color: var(--ds-text-success);
+}
+
+.calm .de-icon {
+  vertical-align: -3px;
+}
+
+.canvas svg {
+  display: block;
+  max-width: 100%;
+}
+
+.line {
+  fill: none;
+  stroke-width: 2;
+}
+
+.line-owed {
+  stroke: var(--ds-border-danger);
+}
+
+.line-obligation {
+  stroke: var(--ds-border-warning);
+  stroke-dasharray: 5 4;
+}
+
+.deal-box {
+  fill: var(--ds-surface-raised);
+  stroke: var(--ds-border-bold);
+}
+
+.node {
+  cursor: pointer;
+}
+
+.node > rect {
+  stroke-width: 1;
+}
+
+.node:hover > rect {
+  stroke-width: 2;
+}
+
+.node:focus-visible {
+  outline: none;
+}
+
+.node:focus-visible > rect {
+  stroke: var(--ds-border-focused);
+  stroke-width: 3;
+}
+
+.node-owed > rect {
+  fill: var(--ds-background-danger);
+  stroke: var(--ds-border-danger);
+}
+
+.node-obligation > rect {
+  fill: var(--ds-background-warning);
+  stroke: var(--ds-border-warning);
+}
+
+.node-owed .de-icon {
+  color: var(--ds-icon-danger);
+}
+
+.node-obligation .de-icon {
+  color: var(--ds-icon-warning);
+}
+
+.canvas text {
+  fill: var(--ds-text);
+  font: var(--ds-font-body-small);
+}
+
+.canvas .node-name {
+  font: var(--ds-font-body);
+  font-weight: var(--ds-font-weight-semibold);
+}
+
+.canvas .node-money {
+  font: var(--ds-font-code);
+}
+
+.canvas .node-amount {
+  font: var(--ds-font-code);
+  font-weight: var(--ds-font-weight-semibold);
+}
+
+.canvas .node-small {
+  fill: var(--ds-text-subtle);
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .line,
+  .node {
+    animation: appear 150ms ease-out;
+  }
+
+  .drawer {
+    animation: appear 150ms ease-out;
+  }
+}
+
+.more {
+  width: 100%;
+  margin-top: var(--ds-space-100);
+  padding: var(--ds-space-075);
+  border: var(--ds-border-width) dashed var(--ds-border-bold);
+  border-radius: var(--ds-radius-medium);
+  background: none;
+  color: var(--ds-text);
+  font: var(--ds-font-body);
+  cursor: pointer;
+}
+
+.more:hover {
+  background: var(--ds-surface-hovered);
+}
+
+.sliders {
+  display: grid;
+  gap: var(--ds-space-100);
+}
+
+.slider {
+  display: grid;
+  grid-template-columns: 84px minmax(0, 1fr) 124px;
+  align-items: center;
+  gap: var(--ds-space-050) var(--ds-space-100);
+}
+
+.slider > input {
+  width: 100%;
+  margin: 0;
+  accent-color: var(--ds-background-brand-bold);
+}
+
+.slider-value {
+  display: grid;
+  grid-template-columns: 64px 1fr;
+  align-items: center;
+  gap: var(--ds-space-075);
+}
+
+.slider-error {
+  grid-column: 1 / -1;
+}
+
+.details summary {
+  width: fit-content;
+  cursor: pointer;
+  font-weight: var(--ds-font-weight-medium);
+}
+
+.details[open] summary {
+  margin-bottom: var(--ds-space-100);
+}
+
+.fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: var(--ds-space-150) var(--ds-space-100);
+}
+
+.fields-wide {
+  grid-column: 1 / -1;
+}
+
+.save {
+  min-height: 32px;
+}
+
+.near summary {
+  cursor: pointer;
+}
+
+.near summary h3 {
+  display: inline;
+}
+
+.near ul,
+.sum {
+  display: grid;
+  gap: var(--ds-space-075);
+  list-style: none;
+}
+
+.near li {
+  display: flex;
+  gap: var(--ds-space-100);
+}
+
+.near li .de-icon {
+  margin-top: var(--ds-space-025);
+  color: var(--ds-icon-subtle);
+}
+
+.confirm {
+  display: grid;
+  gap: var(--ds-space-100);
+  padding-top: var(--ds-space-100);
+  border-top: var(--ds-border-width) solid var(--ds-border);
+}
+
+.confirm-row,
+.sum-row {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--ds-space-100);
+}
+
+.confirm-row small {
+  display: block;
+  color: var(--ds-text-subtle);
+  font: var(--ds-font-body-small);
+}
+
+.sum-row {
+  width: 100%;
+  padding: var(--ds-space-100);
+  border: var(--ds-border-width) solid var(--ds-border);
+  border-radius: var(--ds-radius-medium);
+  background: var(--ds-surface-overlay);
+  color: var(--ds-text);
+  font: var(--ds-font-body);
+  text-align: start;
+  cursor: pointer;
+}
+
+.sum-row:hover {
+  background: var(--ds-surface-overlay-hovered);
+}
+
+.drawer {
+  z-index: 1;
+  display: grid;
+  align-content: start;
+  gap: var(--ds-space-200);
+  width: min(100%, 520px);
+  justify-self: end;
+  padding: var(--ds-space-200);
+  border-left: var(--ds-border-width) solid var(--ds-border);
+  background: var(--ds-surface-overlay);
+  box-shadow: var(--ds-shadow-overlay);
+}
+
+.drawer-header {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: var(--ds-space-100);
+}
+
+.drawer-header h2 {
+  margin-bottom: var(--ds-space-050);
+}
+
+.steps {
+  display: grid;
+  gap: var(--ds-space-150);
+  padding-left: var(--ds-space-250);
+}
+
+.steps li > span {
+  display: block;
+  overflow-wrap: anywhere;
+}
+
+.step-words {
+  color: var(--ds-text-subtle);
+}
+
+.steps-total {
+  padding-top: var(--ds-space-150);
+  border-top: var(--ds-border-width) solid var(--ds-border);
+  font-weight: var(--ds-font-weight-semibold);
+}
+
+.steps-total .de-money {
+  font-weight: var(--ds-font-weight-bold);
+}
+
+.demo {
+  display: grid;
+  justify-items: start;
+  gap: var(--ds-space-100);
+  padding-top: var(--ds-space-150);
+  border-top: var(--ds-border-width) solid var(--ds-border);
+}
+
+.honesty {
+  color: var(--ds-text-subtlest);
+  font: var(--ds-font-body-small);
+}
+
+.blank {
+  border-radius: var(--ds-radius-medium);
+  background: var(--ds-background-neutral);
+}
+
+.blank-title {
+  width: 70%;
+  height: 24px;
+}
+
+.blank-canvas {
+  height: 160px;
+}
+
+.blank-sliders {
+  height: 120px;
+}

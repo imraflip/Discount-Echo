@@ -1,0 +1,13 @@
+{
+  "effectivePrice": "$420.00",
+  "total": "$0.00",
+  "lines": [],
+  "obligations": [
+    [
+      "Sample Works",
+      "Match 60 payment days"
+    ]
+  ],
+  "nearMisses": [],
+  "lowestSafePrice": null
+}
