@@ -10,6 +10,8 @@ Halden Freight and every other company in the demo are made up.
 
 **Try it:** follow the [setup guide for judges](docs/setup-for-judges.md). It has the install link and a tour with the numbers you should see.
 
+**[Install Discount Echo](https://developer.atlassian.com/console/install/16777873-19f3-47a9-8fac-377b4cf80f13?signature=AYABeP8qOo%2BWi2qLm1QsUv8gWTIAAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucBBM5xx7OeiEDl4q0KBqGSAQAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDMA8XlJbrUDFz5NF6wIBEIA7uEmc%2F8kR%2FBbkmboy%2BUT22gJDEB98p3NzmnQeVRVUjO9mUYAOMyTgZkpZDpdcZwT8Tp4%2B%2F9RUVXsHTOAAB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgGhkWQS7z2rLUUTVgcT%2B31jAAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQMlQrUg%2BPQ53SJ5OS5AgEQgDuLxzlGHXg5t%2BJGEn4k%2Bnl%2BIrnQwanxSm0KHcoBruvZhSKjuH1Sog3QykO%2BLW%2BGCsFJimeKP5Oz9JoStQAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEAb5rkczE3p1uR5tDggzFOIAAAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAx3tgWcF%2FDHNHLhv0MCARCAO1yfBf3eLQleN%2BuI3KJFTIXqLxgPakSDGuoRIsSp6fqIe6K9gU2YhntK2Spjh2hYP7njQvUdzkqu2vyrAgAAAAAMAAAQAAAAAAAAAAAAAAAAAE8OQUqR72dycmy8cI%2B%2FCkb%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADJ63aaeRC3W7UOrPdrhdJu7ZTKviYC0U%2BZ8bmxpDy6DXHRoWM2ZfrAiYYmDt96v404V9HTDekpi3iMDRtvSK40mFZ0%3D&product=jira)** on a Jira Cloud site, then follow the [setup guide](docs/setup-for-judges.md).
+
 ## What it does
 
 **Shows who is owed.** Move the discount, seats, term or free months on the ticket. Lines to affected customers appear and disappear as you go, each with its amount.
@@ -50,12 +52,13 @@ Halden Freight and every other company in the demo are made up.
 | `write:jira-work` | Create the demo ticket and add the decision note |
 | `read:jira-user` | Search for finance approvers and show their names |
 | `storage:app` | Keep the register, deals and acknowledgements |
+| `report:personal-data` | Report the stored account IDs to Atlassian each week and erase closed accounts |
 
 ## Limits
 
 - Discount Echo is a decision aid. It works from the promises people enter or confirm, and it does not give legal advice on what a contract means.
 - The approval check needs a company-managed Jira project, and a Jira admin has to add it to the workflow.
-- Applying a deal is done on the ticket panel, and only while the ticket's status is named Approved.
+- Applying a deal is done on the ticket panel or the Discount Echo tab, and only while the ticket's status is named Approved.
 - Contract reading takes pasted text, up to 60,000 characters. It does not open PDF files.
 - Exchange rates are typed in on each deal and contract. The app does not look them up.
 - Products are fixed to Core and Insights in this version.
