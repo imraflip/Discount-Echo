@@ -24,6 +24,8 @@ Halden Freight and every other company in the demo are made up.
 
 ![Jira refusing to approve the deal](docs/images/refusal.png)
 
+**Records what you approved.** Once a deal is in Approved, a project admin can apply it to the register from the ticket. The promises it set off are matched to the new price or term, and the deal is added as a contract, so later deals are not billed for the same price drop again. The latest apply can be undone, as long as the register has not changed since.
+
 **Keeps the promises in one place.** The Discount Echo page in the project holds customers, contracts and promises. While you write a promise, it shows which open deals it would hit.
 
 ![The register of customers and promises](docs/images/register.png)
@@ -44,7 +46,7 @@ Halden Freight and every other company in the demo are made up.
 
 | Scope | Why |
 | --- | --- |
-| `read:jira-work` | Check what the person may do, and show open deal tickets in the promise preview |
+| `read:jira-work` | Check what the person may do, show open deal tickets in the promise preview, and read a ticket's status before applying its deal |
 | `write:jira-work` | Create the demo ticket and add the decision note |
 | `read:jira-user` | Search for finance approvers and show their names |
 | `storage:app` | Keep the register, deals and acknowledgements |
@@ -53,6 +55,7 @@ Halden Freight and every other company in the demo are made up.
 
 - Discount Echo is a decision aid. It works from the promises people enter or confirm, and it does not give legal advice on what a contract means.
 - The approval check needs a company-managed Jira project, and a Jira admin has to add it to the workflow.
+- Applying a deal is done on the ticket panel, and only while the ticket's status is named Approved.
 - Contract reading takes pasted text, up to 60,000 characters. It does not open PDF files.
 - Exchange rates are typed in on each deal and contract. The app does not look them up.
 - Products are fixed to Core and Insights in this version.

@@ -34,7 +34,7 @@ If you see an error straight after installing, wait a minute and choose **Try ag
 1. Open the project's settings and choose **Workflows**. You can also go straight to this address, with your own site and project key:
    `https://YOUR-SITE.atlassian.net/plugins/servlet/project-config/PROJECT-KEY/workflows`
 2. Choose **Edit workflow** (the pencil).
-3. If there is no status named **Approved**, add one, and let any status move to it. Any name works; this guide uses Approved.
+3. If there is no status named **Approved**, add one, and let any status move to it. Use that exact name, because applying a deal looks for it.
 4. If nothing leads out of Approved, choose **Add Transition**. Set it from **Approved** to **To Do**, name it `Back to To Do` and choose **Create**. You will use it in step 7.
 5. Choose the transition that leads **into Approved**, then choose **Add Rule**.
 6. Search for `Discount`, choose **Discount Echo approval check**, then choose **Select**.
@@ -66,9 +66,20 @@ These changes are only a trial until you choose **Save terms**, so there is no n
 3. Look at the ticket's comments. The decision note names who acknowledged the cost, the amounts and the account owners to tell. Reload if it is not there yet.
 4. Move the ticket to **Approved** again. This time it goes through.
 
-To see an acknowledgement go out of date, move the ticket back to **To Do**, change the seats to 401 and choose **Save terms**. The panel now says the acknowledgement is out of date, and Jira refuses the move again. Set the seats back to 400 and save, and the acknowledgement counts again.
+## 7. Apply the deal, then undo it
 
-## 7. Write your own promise
+Keep the ticket in **Approved** for this step.
+
+1. Reload the ticket. In the panel, find **Ready to apply to the register**. It lists what will change, for example Brightwater Logistics' protected price going from $480.00 to $420.00, and Halden Freight joining the register.
+2. Choose **Apply to register**, then choose **Apply to register** again to confirm.
+
+**You should see** "Applied to the register", and nothing owed at these terms. The customers who were owed are now matched at $420.00.
+
+3. Choose **Undo apply**, then choose **Undo apply** again. The panel shows $104,000.00 owed to 3 customers again.
+
+The acknowledgement is now out of date, because the register changed. Move the ticket back to **To Do** and try to approve it: Jira refuses until a finance approver acknowledges the cost again.
+
+## 8. Write your own promise
 
 Try to break the math with your own numbers, or use the ones below.
 
@@ -81,7 +92,7 @@ Try to break the math with your own numbers, or use the ones below.
 
 Choose **Save promise** and reload the ticket. It now shows $120,000.00 to 4 customers. The earlier acknowledgement is out of date, because the register changed.
 
-## 8. Read a contract
+## 9. Read a contract
 
 1. On the **Discount Echo** page, open **Penrose Energy** and choose **Read contract text**.
 2. Choose **Try the demo contract**, then **Read contract**. Reading can take a minute.
@@ -102,6 +113,8 @@ A model suggests the promises, so the wording and number of suggestions can vary
 | **Acknowledge cost** is greyed out | Read the reason beside it. Either save your terms first, or add yourself under **Settings**, **Edit**, **Add a person** on the Discount Echo page |
 | "The register already has customers, so the demo book was not added." | The demo book only goes into an empty register. Remove the customers first, or use another project |
 | Jira would not create the demo ticket | New tickets in this project need more required fields. Use another project |
+| There is no **Ready to apply to the register** card | Check that the ticket's status is named **Approved**, that you administer the project, and reload the ticket |
+| **Apply to register** or **Undo apply** is greyed out | Read the reason under it. Applying needs a current acknowledgement. Only the latest apply can be undone, and only while the register has not changed since |
 | Contract reading has reached its hourly limit | Try again after the hour, or write the promise by hand |
 | An error with a reference code | Choose **Try again**. If it keeps happening, send us the code |
 

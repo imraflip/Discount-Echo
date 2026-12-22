@@ -2,6 +2,7 @@ import { router } from '@forge/bridge';
 import { useCallback, useEffect, useState } from 'react';
 import type { RegisterData } from '../../../src/shared/api';
 import { Banner, Button, FailureBanner, call, type Failure } from '../../shared';
+import { AppliedDeals } from './AppliedDeals';
 import { CustomerPage } from './CustomerPage';
 import { CustomersPage } from './CustomersPage';
 import { ReadingPage } from './ReadingPage';
@@ -69,6 +70,7 @@ export function App() {
       )}
 
       {place.page === 'settings' && <SettingsPage {...shared} />}
+      {place.page === 'customers' && <AppliedDeals {...shared} />}
       {place.page === 'customers' && (
         <CustomersPage
           {...shared}

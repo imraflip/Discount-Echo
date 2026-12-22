@@ -5,7 +5,7 @@ import { applyDeal, hasUnfinishedApply, undoApply } from '../../src/services/app
 import { todayUtc } from '../../src/services/approval';
 import { DEMO_DEAL } from '../../src/services/demoBook';
 import { acknowledge, getPanel, saveDeal, setUpDemoBook } from '../../src/services/panel';
-import { saveContract, saveCustomer } from '../../src/services/register';
+import { getRegister, saveContract, saveCustomer } from '../../src/services/register';
 import type { Store } from '../../src/storage/store';
 import { checkTransition } from '../../src/validator/approvalCheck';
 import { fakeJira, ISSUE, memoryStore, PROJECT } from './fakes';
@@ -283,4 +283,20 @@ it('keeps names and money out of the event list', async () => {
 it('needs no store method the real one lacks', async () => {
   const { sqlStore } = await import('../../src/storage/sqlStore');
   for (const name of Object.keys(memory.store) as (keyof Store)[]) expect(typeof sqlStore[name]).toBe('function');
+});
+
+describe('the Discount Echo tab', () => {
+  it('lists the approved deal before and after it is applied', async () => {
+    expect((await getRegister(services, caller)).applies).toEqual([]);
+    await approve();
+    const [waiting] = (await getRegister(services, caller)).applies;
+    expect(waiting).toMatchObject({ issueKey: 'DEAL-9', apply: { state: 'waiting', applyRefusal: null } });
+    await applyDeal(services, caller, { fingerprint: waiting!.fingerprint });
+    expect((await getRegister(services, caller)).applies).toMatchObject([{ apply: { state: 'applied', undoRefusal: null } }]);
+  });
+
+  it('refuses a ticket from another project', async () => {
+    await approve();
+    await expect(applyDeal(services, { ...caller, projectId: '999' }, { fingerprint: 'x' })).rejects.toThrow();
+  });
 });

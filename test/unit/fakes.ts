@@ -157,7 +157,7 @@ export function fakeJira(permissions: Partial<JiraPermissions> = {}) {
     getPermissions: async () => allowed,
     createIssue: async () => ({ id: ISSUE, key: 'DEAL-9' }),
     addComment: async (issueId, body) => `c${comments.push({ issueId, body })}`,
-    findIssues: async (_p, ids) => ids.map((id) => ({ id, key: 'DEAL-9', summary: 'Renewal: Halden Freight', isDone: false })),
+    findIssues: async (_p, ids) => ids.map((id) => ({ id, key: 'DEAL-9', summary: 'Renewal: Halden Freight', isDone: ticket.status !== 'To Do' })),
     getNames: async (ids) => new Map(ids.map((id) => [id, `Name of ${id}`])),
     searchPeople: async () => [],
   };

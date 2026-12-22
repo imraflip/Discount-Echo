@@ -11,6 +11,7 @@ import type { OpenDeal, Person, RegisterData, Target } from '../shared/api';
 import { findContract } from '../storage/store';
 import { getAccess, requireAdminister, toPermissions, type Access, type Caller, type Services } from './access';
 import { todayUtc } from './approval';
+import { listRegisterApplies } from './registerApplies';
 import { AppError, badInput, conflict, notFound } from './errors';
 
 async function listOpenDeals({ store, jira }: Services, projectId: string): Promise<OpenDeal[]> {
@@ -40,6 +41,7 @@ async function buildRegister(services: Services, caller: Caller, access: Access)
     registerVersion,
     permissions: { ...toPermissions(access), isFinanceApprover: approvers.includes(caller.accountId) },
     openDeals,
+    applies: await listRegisterApplies(services, caller, access),
     settings: { ...settings, approvers: approvers.map((accountId) => ({ accountId, name: names.get(accountId) ?? 'Name not available' })) },
   };
 }

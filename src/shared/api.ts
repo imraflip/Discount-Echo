@@ -106,7 +106,18 @@ export interface Settings {
   version: number;
 }
 
+/** One approved deal as the Discount Echo tab shows it. */
+export interface RegisterApply {
+  issueId: string;
+  issueKey: string;
+  summary: string;
+  fingerprint: string;
+  apply: PanelApply;
+}
+
 export interface RegisterData {
+  /** Waiting first, then applied ones, newest first. */
+  applies: RegisterApply[];
   customers: Customer[];
   baseCurrency: string;
   today: string;
@@ -150,6 +161,8 @@ export interface Target {
 
 export interface RegisterApi {
   getRegister: { in: Record<string, never>; out: RegisterData };
+  applyRegisterDeal: { in: { issueId: string; fingerprint: string }; out: RegisterData };
+  undoRegisterApply: { in: { issueId: string }; out: RegisterData };
   setUpDemoBook: { in: { addMeAsApprover: boolean }; out: { issueKey: string } };
   saveCustomer: { in: Target & { customer: CustomerDetails }; out: RegisterData & { savedId: string } };
   removeCustomer: { in: { id: string; version: number }; out: RegisterData };

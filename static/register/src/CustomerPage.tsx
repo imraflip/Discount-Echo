@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { formatRate, type Contract, type Customer, type CustomerPromise } from '../../../src/engine';
 import type { RegisterData, Result } from '../../../src/shared/api';
 import { Banner, Button, call, type Failure } from '../../shared';
+import { OwedFromApproved } from './AppliedDeals';
 import { ContractForm } from './ContractForm';
 import { CustomerForm } from './CustomerForm';
 import { STATUS_LABELS, count, countPromises, priceText, promiseLines, promiseTitle, signedText } from './format';
@@ -144,6 +145,7 @@ export function CustomerPage({ customer, onBack, onRead, ...page }: Props) {
           ))}
         </article>
       ))}
+      <OwedFromApproved data={data} customer={customer} />
     </>
   );
 }

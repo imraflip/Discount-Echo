@@ -31,14 +31,22 @@ test('applies the approved demo deal and undoes it', async () => {
     app = await openTicket(page, key);
     const card = app.getByRole('region', { name: 'Register' });
     await expect(card.getByText('$480.00 to $420.00')).toBeVisible();
-    await card.getByRole('button', { name: 'Apply to register' }).click();
-    await card.getByRole('group', { name: 'Confirm apply' }).getByRole('button', { name: 'Apply to register' }).click();
+    // The panel is still resizing when the card first appears, so the first click can be lost.
+    await expect(async () => {
+      await card.getByRole('button', { name: 'Apply to register' }).first().click();
+      await expect(card.getByRole('group', { name: 'Confirm apply' })).toBeVisible({ timeout: 2_000 });
+    }).toPass({ timeout: 20_000 });
+    // A double click must apply once.
+    await card.getByRole('group', { name: 'Confirm apply' }).getByRole('button', { name: 'Apply to register' }).dblclick();
     await expect(card.getByText('Applied to the register')).toBeVisible();
     await expect(app.getByText('Nothing owed at these terms').first()).toBeVisible();
     await page.screenshot({ path: 'test-results/applied.png' });
 
-    await card.getByRole('button', { name: 'Undo apply' }).click();
-    await card.getByRole('group', { name: 'Confirm undo' }).getByRole('button', { name: 'Undo apply' }).click();
+    // Undo with the keyboard alone.
+    await card.getByRole('button', { name: 'Undo apply' }).focus();
+    await page.keyboard.press('Enter');
+    await card.getByRole('group', { name: 'Confirm undo' }).getByRole('button', { name: 'Undo apply' }).focus();
+    await page.keyboard.press('Enter');
     await expect(app.getByText(/Owed back: \$104,000\.00 to 3 customers/).first()).toBeVisible();
     await moveTo(page, key, 'To Do');
     expect(tab.errors).toEqual([]);
