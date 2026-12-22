@@ -38,13 +38,14 @@ export function useShownErrors(errors: FieldErrors) {
 }
 
 /** A failed save. After a conflict it offers Reload; otherwise the person can just try again. */
-export function SaveFailure({ failure, onReload }: { failure: Failure; onReload: () => Promise<boolean> }) {
+export function SaveFailure({ failure, onReload, onReloaded }: { failure: Failure; onReload: () => Promise<boolean>; onReloaded?: () => void }) {
   const [busy, setBusy] = useState(false);
   const changed = failure.code === 'CONFLICT' || failure.code === 'STALE' || failure.code === 'NOT_FOUND';
   async function reload() {
     setBusy(true);
-    await onReload();
+    const ok = await onReload();
     setBusy(false);
+    if (ok) onReloaded?.();
   }
   return <FailureBanner failure={failure} action={changed && <Button busy={busy} onClick={reload}>Reload</Button>} />;
 }

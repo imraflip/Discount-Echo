@@ -38,7 +38,8 @@ const exactNote = (value: Fraction): string => (value.n % value.d === 0n ? '' : 
 const display = (value: Fraction, currency: string): string => formatMoney(roundToCents(value, 'half_up'), currency);
 
 /** Two spellings of one customer name: case and outer spaces do not matter. */
-export const sameName = (a: string, b: string): boolean => a.trim().toLowerCase() === b.trim().toLowerCase();
+export const nameKey = (name: string): string => name.trim().replace(/\s+/g, ' ').toLowerCase();
+export const sameName = (a: string, b: string): boolean => nameKey(a) === nameKey(b);
 
 /** What a seat really costs per year over the whole term, in the base currency. */
 export function dealEffectivePrice(deal: Deal, discountBp: bigint = deal.discountBp): Fraction {

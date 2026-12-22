@@ -68,8 +68,9 @@ export function Canvas({ dealName, evaluation, currency, onOpen }: CanvasProps) 
   const hidden = nodes.length - shown.length;
   const hiddenOwed = lines.slice(MOST_LINES).reduce((sum, line) => sum + line.amountCents, 0n);
 
-  const dealWidth = Math.min(180, Math.floor(width * 0.35));
-  const nodeWidth = Math.min(320, Math.floor(width * 0.53));
+  // Never narrower than its own caption, "per seat per year".
+  const dealWidth = Math.max(128, Math.min(180, Math.floor(width * 0.35)));
+  const nodeWidth = Math.min(320, Math.floor(width * 0.53), width - dealWidth - 20);
   const nodeX = width - nodeWidth - 1;
   const height = Math.max(DEAL_HEIGHT, shown.length * (NODE_HEIGHT + GAP) - GAP) + 2;
   const dealY = (height - DEAL_HEIGHT) / 2;

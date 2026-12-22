@@ -1,11 +1,11 @@
 import { useState } from 'react';
-import { formatRate, type Contract, type Customer, type CustomerPromise } from '../../../src/engine';
+import { formatMoney, formatRate, type Contract, type Customer, type CustomerPromise } from '../../../src/engine';
 import type { RegisterData, Result } from '../../../src/shared/api';
 import { Banner, Button, call, type Failure } from '../../shared';
 import { OwedFromApproved } from './AppliedDeals';
 import { ContractForm } from './ContractForm';
 import { CustomerForm } from './CustomerForm';
-import { STATUS_LABELS, count, countPromises, priceText, promiseLines, promiseTitle, signedText } from './format';
+import { STATUS_LABELS, count, countPromises, formatDate, priceText, promiseLines, promiseTitle, signedText } from './format';
 import { BackLink, ConfirmRemove, PageTitle, type PageProps } from './parts';
 import { PromiseForm } from './PromiseForm';
 
@@ -53,19 +53,18 @@ export function CustomerPage({ customer, onBack, onRead, ...page }: Props) {
   const removalProps = (now: Removal) => ({ busy: now.busy, failure: now.failure, onReload: reloadRemoval, onCancel: () => setRemoval(null) });
 
   if (editing?.what === 'customer') {
-    return <CustomerForm key={customer.version} {...page} customer={customer} onSaved={() => stopEditing('Customer saved')} onCancel={() => stopEditing(null)} />;
+    return <CustomerForm {...page} customer={customer} onSaved={() => stopEditing('Customer saved')} onCancel={() => stopEditing(null)} />;
   }
   if (editing) {
     const contract = customer.contracts.find((c) => c.id === editing.contractId) ?? null;
-    // The version in the key gives a reloaded form the newest values.
     if (editing.what === 'contract' && (contract || editing.contractId === null)) {
-      return <ContractForm key={contract?.version ?? 'new'} {...page} customer={customer} contract={contract} onDone={() => stopEditing(null)} />;
+      return <ContractForm {...page} customer={customer} contract={contract} onDone={() => stopEditing(null)} />;
     }
     if (editing.what === 'promise' && contract) {
       const promise = contract.promises.find((p) => p.id === editing.promiseId) ?? null;
       if (promise || editing.promiseId === null) {
         return (
-          <PromiseForm key={promise?.version ?? 'new'} {...page} customer={customer} contract={contract} promise={promise}
+          <PromiseForm {...page} customer={customer} contract={contract} promise={promise}
             onDone={(wasSaved) => stopEditing(wasSaved ? 'Promise saved' : null)} />
         );
       }
@@ -179,6 +178,11 @@ function PromiseCard({ promise, baseCurrency, canChange, onEdit, onRemove, child
         )}
       </div>
       {promiseLines(promise, baseCurrency).map((line) => <p key={line}>{line}</p>)}
+      {promise.matched && (
+        <p className="de-subtle">
+          Matched to {promise.matched.priceCents !== null ? formatMoney(promise.matched.priceCents, baseCurrency) : count(promise.matched.termValue!, promise.termKey === 'payment_days' ? 'payment day' : 'free month')} by {promise.matched.issueKey} on {formatDate(promise.matched.on)}. That replaces what the contract says.
+        </p>
+      )}
       {promise.sourceQuote && <blockquote>From the contract: "{promise.sourceQuote}"</blockquote>}
       {children}
     </div>

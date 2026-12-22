@@ -67,7 +67,7 @@ export function ContractForm({ customer, contract, data, onData, onReload, onDon
   const [busy, setBusy] = useState(false);
   const [failure, setFailure] = useState<Failure | null>(null);
   const terms = toTerms(text);
-  const shown = useShownErrors({ ...validateContract(terms, data.today), ...failure?.fields });
+  const shown = useShownErrors({ ...validateContract(terms, data.today, data.baseCurrency), ...failure?.fields });
 
   function change(next: Partial<ContractText>, ...fields: string[]) {
     setText((now) => ({ ...now, ...next }));
@@ -84,7 +84,7 @@ export function ContractForm({ customer, contract, data, onData, onReload, onDon
 
   async function save() {
     shown.showAll();
-    if (hasErrors(validateContract(terms, data.today))) return;
+    if (hasErrors(validateContract(terms, data.today, data.baseCurrency))) return;
     setBusy(true);
     const result = await call('saveContract', { id: contract?.id ?? null, version: contract?.version ?? null, customerId: customer.id, contract: terms });
     setBusy(false);
@@ -97,7 +97,7 @@ export function ContractForm({ customer, contract, data, onData, onReload, onDon
   return (
     <form className="form" noValidate onSubmit={(event) => { event.preventDefault(); void save(); }}>
       <PageTitle>{contract ? `Edit contract for ${customer.name}` : `Add contract for ${customer.name}`}</PageTitle>
-      {failure && <SaveFailure failure={failure} onReload={onReload} />}
+      {failure && <SaveFailure failure={failure} onReload={onReload} onReloaded={() => setFailure(null)} />}
       <div className="row">
         <Select label="Product" value={text.product} options={PRODUCTS} onChange={(v) => change({ product: v as Product })} />
         <Field label="Seats" inputMode="numeric" value={text.seats} error={shown.of('seats')} onChange={(seats) => change({ seats }, 'seats')} />
@@ -126,7 +126,7 @@ export function ContractForm({ customer, contract, data, onData, onReload, onDon
         <Field label="Payment days" inputMode="numeric" value={text.paymentDays} error={shown.of('paymentDays')} onChange={(paymentDays) => change({ paymentDays }, 'paymentDays')} />
       </div>
       <div className="row">
-        <Field label="Currency" maxLength={3} value={text.currency} error={shown.of('currency')} onChange={(v) => change({ currency: v.toUpperCase() }, 'currency')} />
+        <Field label="Currency" maxLength={3} value={text.currency} error={shown.of('currency')} onChange={(v) => { const currency = v.toUpperCase(); change(currency === data.baseCurrency ? { currency, rate: '1.000000' } : { currency }, 'currency'); }} />
         <Field label={`Rate, ${data.baseCurrency} per ${text.currency || 'unit'}`} inputMode="decimal" value={text.rate} error={shown.of('ratePpm')} onChange={(rate) => change({ rate }, 'ratePpm')} />
       </div>
       <div className="de-actions">

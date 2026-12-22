@@ -8,11 +8,11 @@ export async function listRegisterApplies(services: Services, caller: Caller, ac
   const { store, jira } = services;
   const [deals, applied] = await Promise.all([store.listDeals(caller.projectId), store.listApplied(caller.projectId)]);
   const appliedDeals = new Map(applied.map((row, index) => [row.dealId, index]));
-  // Only the tickets this person can see are listed. Approved is in the done category.
+  // Only the tickets this person can see are listed. Approved can sit in any status category, so it is found by name.
   const issues = new Map((await jira.findIssues(caller.projectId, deals.map((d) => d.issueId))).map((i) => [i.id, i]));
   const rows = deals.filter((d) => {
     const issue = issues.get(d.issueId);
-    return issue && (appliedDeals.has(d.id) || (access.canAdminister && issue.isDone));
+    return issue && (appliedDeals.has(d.id) || (access.canAdminister && issue.status === 'Approved'));
   });
   const listed = await Promise.all(
     rows.map(async (row) => {

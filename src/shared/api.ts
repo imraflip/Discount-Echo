@@ -22,7 +22,7 @@ export interface Permissions {
   isFinanceApprover: boolean;
 }
 
-export type ApprovalState = 'no_deal' | 'nothing_owed' | 'needs_acknowledgement' | 'acknowledged' | 'out_of_date';
+export type ApprovalState = 'no_deal' | 'nothing_owed' | 'needs_acknowledgement' | 'acknowledged' | 'out_of_date' | 'wrong_rate';
 
 export interface Approval {
   state: ApprovalState;

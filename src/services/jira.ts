@@ -12,6 +12,8 @@ export interface JiraIssue {
   key: string;
   summary: string;
   isDone: boolean;
+  /** The status name, for example "Approved". */
+  status: string;
 }
 
 /** Everything we ask of Jira. Every call but getTicket runs as the user, so Jira's own permissions apply. */
@@ -91,12 +93,17 @@ export const jira: Jira = {
     // Ids come from our own table, and only digits may reach the query.
     const ids = issueIds.filter((id) => /^\d+$/.test(id));
     if (ids.length === 0 || !/^\d+$/.test(projectId)) return [];
-    const { issues } = await request<{ issues: { id: string; key: string; fields: { summary: string; status: { statusCategory: { key: string } } } }[] }>(
-      'find issues',
-      route`/rest/api/3/search/jql`,
-      { jql: `project = ${projectId} AND id in (${ids.join(', ')})`, fields: ['summary', 'status'], maxResults: 100 },
-    );
-    return issues.map((i) => ({ id: i.id, key: i.key, summary: i.fields.summary, isDone: i.fields.status.statusCategory.key === 'done' }));
+    const found: JiraIssue[] = [];
+    // One search answers for 100 tickets at most.
+    for (let start = 0; start < ids.length; start += 100) {
+      const { issues } = await request<{ issues: { id: string; key: string; fields: { summary: string; status: { name: string; statusCategory: { key: string } } } }[] }>(
+        'find issues',
+        route`/rest/api/3/search/jql`,
+        { jql: `project = ${projectId} AND id in (${ids.slice(start, start + 100).join(', ')})`, fields: ['summary', 'status'], maxResults: 100 },
+      );
+      found.push(...issues.map((i) => ({ id: i.id, key: i.key, summary: i.fields.summary, status: i.fields.status.name, isDone: i.fields.status.statusCategory.key === 'done' })));
+    }
+    return found;
   },
 
   async getNames(accountIds) {

@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import { evaluate, formatMoney, hasErrors, validateDeal, validatePromise, type Customer, type Deal, type Evaluation } from '../engine';
+import { evaluate, formatMoney, hasErrors, hasWrongBaseRate, validateDeal, validatePromise, type Customer, type Deal, type Evaluation } from '../engine';
 import type { Approval } from '../shared/api';
 import type { AcknowledgementRow, Store } from '../storage/store';
 
@@ -59,6 +59,7 @@ export function decide(input: DecisionInput): Approval {
 
 export interface CheckedDeal {
   dealId: string;
+  projectId: string;
   version: number;
   deal: Deal;
   customers: Customer[];
@@ -91,8 +92,11 @@ export async function checkDeal(store: Store, issueId: string, today = todayUtc(
   }
   const evaluation = evaluate({ deal: row.deal, customers: book, baseCurrency, today });
   const fingerprint = fingerprintOf(row.deal, baseCurrency, registerVersion);
+  // Changing the base currency can leave an old rate on the new base, and amounts worked out with it cannot be trusted.
+  const wrongRate = [row.deal, ...book.flatMap((customer) => customer.contracts)].some((item) => hasWrongBaseRate(item.currency, item.ratePpm, baseCurrency));
   return {
     dealId: row.id,
+    projectId: row.projectId,
     version: row.version,
     deal: row.deal,
     customers: book,
@@ -102,6 +106,8 @@ export async function checkDeal(store: Store, issueId: string, today = todayUtc(
     evaluation,
     fingerprint,
     approvers,
-    approval: decide({ evaluation, baseCurrency, fingerprint, acknowledgements, approvers }),
+    approval: wrongRate
+      ? { state: 'wrong_rate', refusal: `Discount Echo: a deal or contract in ${baseCurrency} has a rate other than 1. Set its rate to 1, then try again.`, acknowledgedBy: null, acknowledgedAt: null }
+      : decide({ evaluation, baseCurrency, fingerprint, acknowledgements, approvers }),
   };
 }

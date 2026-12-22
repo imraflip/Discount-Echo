@@ -15,7 +15,9 @@ function issueOf(caller: Caller): string {
 
 async function buildPanel(services: Services, caller: Caller, access: Access): Promise<PanelData> {
   const { store, jira } = services;
-  const checked = await checkDeal(store, issueOf(caller));
+  const found = await checkDeal(store, issueOf(caller));
+  // A ticket moved here from another project starts again, so that project's register is never shown.
+  const checked = found?.projectId === caller.projectId ? found : null;
   if (!checked) {
     const [registerVersion, settings, customers] = await Promise.all([
       store.getRegisterVersion(caller.projectId),
@@ -79,11 +81,17 @@ export async function saveDeal(
     throw new AppError('PERMISSION_DENIED', 'You need permission to edit this ticket to save its deal terms. Ask a project admin.');
   }
   const deal = readDeal(input.deal);
-  const errors = validateDeal(deal);
+  const errors = validateDeal(deal, (await store.getSettings(caller.projectId)).baseCurrency);
   if (hasErrors(errors)) throw badInput(errors);
   if ((await store.getRegisterVersion(caller.projectId)) !== input.registerVersion) throw stale();
-  const saved =
-    input.expectedVersion === 0
+  const row = await store.getDeal(issueId);
+  const moved = row !== null && row.projectId !== caller.projectId;
+  if (row && !moved && (await store.listApplied(caller.projectId)).some((a) => a.dealId === row.id)) {
+    throw new AppError('BAD_INPUT', 'This deal is applied to the register. Undo apply before changing its terms.');
+  }
+  const saved = moved
+    ? await store.updateDeal(issueId, row.version, deal, caller.accountId, caller.projectId)
+    : input.expectedVersion === 0
       ? await store.insertDeal(caller.projectId, issueId, deal, caller.accountId)
       : await store.updateDeal(issueId, Number(input.expectedVersion), deal, caller.accountId);
   if (!saved) throw conflict();
@@ -99,8 +107,9 @@ export async function acknowledge(services: Services, caller: Caller, input: { f
     throw new AppError('PERMISSION_DENIED', 'Only a finance approver can acknowledge this cost.');
   }
   const checked = await checkDeal(store, issueId);
-  if (!checked) throw notFound('This deal');
+  if (!checked || checked.projectId !== caller.projectId) throw notFound('This deal');
   if (checked.fingerprint !== input.fingerprint) throw stale();
+  if (checked.approval.state === 'wrong_rate') throw new AppError('BAD_INPUT', checked.approval.refusal!);
   if (checked.approval.state === 'acknowledged' || owesNothing(checked.evaluation)) return buildPanel(services, caller, access);
 
   const { dealId, fingerprint, evaluation, baseCurrency } = checked;

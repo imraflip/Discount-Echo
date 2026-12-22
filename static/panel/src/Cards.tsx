@@ -112,6 +112,7 @@ export function ApprovalCard({ data, saved, unsaved, onDone, onReload }: Approva
           <p>This ticket would pass the move to Approved.</p>
         </>
       )}
+      {approval.state === 'wrong_rate' && <p>{approval.refusal}</p>}
       {waiting && (
         <>
           <div className="de-actions">

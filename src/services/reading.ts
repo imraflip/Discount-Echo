@@ -111,6 +111,7 @@ export async function confirmDraft(input: {
   try {
     await store.raiseRegisterVersion(projectId);
     promiseId = await store.insertPromise(projectId, job.contractId, { ...promise, source: 'reading', sourceQuote: draft.sourceQuote }, accountId);
+    await store.raiseRegisterVersion(projectId);
   } catch (error) {
     await store.moveDraft(draftId, 'confirmed', 'suggested');
     throw error;

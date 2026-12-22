@@ -1,4 +1,4 @@
-import { router } from '@forge/bridge';
+import { events, router } from '@forge/bridge';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { evaluate, type Deal, type FieldErrors } from '../../../src/engine';
 import type { PanelData } from '../../../src/shared/api';
@@ -64,13 +64,17 @@ function DealPanel({ data, onData }: { data: PanelData; onData: (data: PanelData
   const [triedToSave, setTriedToSave] = useState(false);
   const opener = useRef<Element | null>(null);
 
-  const { deal, errors: formErrors } = useMemo(() => readForm(form), [form]);
+  const { deal, errors: formErrors } = useMemo(() => readForm(form, baseCurrency), [form, baseCurrency]);
   const errors = { ...serverErrors, ...formErrors };
   const evaluateDeal = (terms: Deal) => evaluate({ deal: terms, customers, baseCurrency, today });
   const evaluation = useMemo(() => (deal ? evaluateDeal(deal) : null), [deal, data]);
   const saved = useMemo(() => (savedDeal ? evaluateDeal(savedDeal) : null), [data]);
   const unsaved = !savedDeal || !deal || !sameDeal(deal, savedDeal);
   const disabled = !permissions.canEdit || busy !== null;
+
+  /** True when the fields hold something the person typed that is not saved. A reload keeps it. */
+  const typed = savedDeal ? !deal || !sameDeal(deal, savedDeal) : JSON.stringify(form) !== JSON.stringify(emptyForm(baseCurrency));
+  const [detailsOpen, setDetailsOpen] = useState(false);
 
   function change(part: Partial<DealForm>) {
     setForm((current) => ({ ...current, ...part }));
@@ -102,8 +106,25 @@ function DealPanel({ data, onData }: { data: PanelData; onData: (data: PanelData
     if (!result.ok) return setFailure(result);
     setFailure(null);
     onData(result.data);
-    setForm(result.data.deal ? formFromDeal(result.data.deal) : emptyForm(result.data.baseCurrency));
+    if (!typed) setForm(result.data.deal ? formFromDeal(result.data.deal) : emptyForm(result.data.baseCurrency));
   }
+
+  // Jira does not reload the panel when the ticket changes, for example when it moves to Approved.
+  const latest = useRef({ data, typed, busy });
+  latest.current = { data, typed, busy };
+  useEffect(() => {
+    async function refresh() {
+      const before = latest.current;
+      if (before.busy) return;
+      const result = await call('getPanel', {});
+      // Anything that happened on this screen meanwhile is newer than this answer.
+      if (!result.ok || latest.current.data !== before.data || latest.current.busy) return;
+      onData(result.data);
+      if (!latest.current.typed) setForm(result.data.deal ? formFromDeal(result.data.deal) : emptyForm(result.data.baseCurrency));
+    }
+    const subscription = events.on('JIRA_ISSUE_CHANGED', () => void refresh()).catch(() => undefined);
+    return () => void subscription.then((s) => s?.unsubscribe());
+  }, [onData]);
 
   function open(target: DrawerTarget) {
     if (!drawer) opener.current = document.activeElement;
@@ -177,7 +198,7 @@ function DealPanel({ data, onData }: { data: PanelData; onData: (data: PanelData
         {evaluation && deal && <Canvas dealName={deal.customerName} evaluation={evaluation} currency={baseCurrency} onOpen={open} />}
         {!permissions.canEdit && <p className="de-subtle">You can view this deal. To change it, you need permission to edit this ticket.</p>}
         <Sliders form={form} errors={errors} disabled={disabled} onChange={change} />
-        <details className="details" open={detailError || undefined}>
+        <details className="details" open={detailsOpen || detailError} onToggle={(event) => setDetailsOpen(event.currentTarget.open)}>
           <summary>Deal details</summary>
           <DetailFields form={form} errors={errors} disabled={disabled} onChange={change} customers={customers} baseCurrency={baseCurrency} />
         </details>

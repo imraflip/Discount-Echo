@@ -224,3 +224,28 @@ it('carries money through JSON without losing a cent', () => {
   const value = { a: 9_007_199_254_740_993n, b: [{ c: -1n }], d: null, e: '12n' };
   expect(decode(JSON.parse(JSON.stringify(encode(value))))).toEqual(value);
 });
+
+describe('a rate on the base currency', () => {
+  it('is refused on a deal and on a contract', async () => {
+    await expect(save({ ratePpm: 2_000_000n })).rejects.toMatchObject({ code: 'BAD_INPUT' });
+    const [customer] = (await getRegister(services, caller)).customers;
+    const { id: _id, version: _version, promises: _promises, ...terms } = customer!.contracts[0]!;
+    await expect(saveContract(services, caller, { id: null, version: null, customerId: customer!.id, contract: { ...terms, ratePpm: 2_000_000n } })).rejects.toMatchObject({ code: 'BAD_INPUT' });
+  });
+
+  it('left over from another base currency does not pass the move', async () => {
+    await saveSettings(services, caller, { baseCurrency: 'EUR', readingOn: false, version: 0 });
+    expect((await move()).errorMessage).toContain('has a rate other than 1');
+  });
+});
+
+describe('a refused register change', () => {
+  it('leaves the register version alone', async () => {
+    const [first, second] = (await getRegister(services, caller)).customers;
+    const { id: _id, version: _version, isDemo: _demo, contracts: _contracts, ...details } = first!;
+    const start = memory.version();
+    await expect(saveCustomer(services, caller, { id: null, version: null, customer: { ...details, name: second!.name.replace(' ', '  ') } })).rejects.toThrow();
+    await expect(removeRow(services, caller, 'customer', { id: first!.id, version: 99 })).rejects.toMatchObject({ code: 'CONFLICT' });
+    expect(memory.version()).toBe(start);
+  });
+});

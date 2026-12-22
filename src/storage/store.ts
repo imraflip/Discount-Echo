@@ -110,7 +110,8 @@ export interface Store {
   listDeals(projectId: string): Promise<DealRow[]>;
   /** False when the ticket already has a deal. */
   insertDeal(projectId: string, issueId: string, deal: Deal, by: string): Promise<boolean>;
-  updateDeal(issueId: string, version: number, deal: Deal, by: string): Promise<boolean>;
+  /** A project id moves the deal along with a ticket that changed project. */
+  updateDeal(issueId: string, version: number, deal: Deal, by: string, projectId?: string): Promise<boolean>;
 
   /** Newest first. */
   listAcknowledgements(dealId: string): Promise<AcknowledgementRow[]>;

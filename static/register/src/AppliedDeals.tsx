@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { formatMoney, type Customer } from '../../../src/engine';
 import type { PanelApply, RegisterApply, RegisterData } from '../../../src/shared/api';
 import { Button, call, FailureBanner, Icon, type Failure } from '../../shared';
+import { count } from './format';
 import type { PageProps } from './parts';
 
 const longDate = (iso: string): string => new Date(iso).toLocaleDateString('en-US', { day: 'numeric', month: 'long', year: 'numeric' });
@@ -134,7 +135,7 @@ export function OwedFromApproved({ data, customer }: { data: RegisterData; custo
     return owed ? [{ item, owed }] : [];
   });
   if (rows.length === 0) return null;
-  const matched = customer.contracts.flatMap((c) => c.promises).flatMap((p) => (p.matched ? [p.matched] : []));
+  const matched = customer.contracts.flatMap((c) => c.promises).flatMap((p) => (p.matched ? [{ ...p.matched, termKey: p.termKey }] : []));
   return (
     <section aria-label="Owed from approved deals">
       <h2>Owed from approved deals</h2>
@@ -146,7 +147,7 @@ export function OwedFromApproved({ data, customer }: { data: RegisterData; custo
           </p>
           {matched.filter((m) => m.issueKey === item.issueKey).map((m, index) => (
             <p key={index} className="de-subtle">
-              Promise: Matched to {m.priceCents !== null ? formatMoney(m.priceCents, item.apply.baseCurrency) : m.termValue} by {m.issueKey} on {longDate(m.on)}
+              Promise: Matched to {m.priceCents !== null ? formatMoney(m.priceCents, item.apply.baseCurrency) : count(m.termValue!, m.termKey === 'payment_days' ? 'payment day' : 'free month')} by {m.issueKey} on {longDate(m.on)}
             </p>
           ))}
         </div>

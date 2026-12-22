@@ -59,7 +59,7 @@ export function formFromDeal(deal: Deal): DealForm {
 
 const count = (text: string): number => (/^\d{1,9}$/.test(text.trim()) ? Number(text) : Number.NaN);
 
-export function readForm(form: DealForm): { deal: Deal | null; errors: FieldErrors } {
+export function readForm(form: DealForm, baseCurrency?: string): { deal: Deal | null; errors: FieldErrors } {
   // An amount that cannot be read becomes -1, which the shared checks refuse with their own message.
   const deal: Deal = {
     customerName: form.customerName.trim(),
@@ -75,7 +75,7 @@ export function readForm(form: DealForm): { deal: Deal | null; errors: FieldErro
     currency: form.currency.trim().toUpperCase(),
     ratePpm: parseRate(form.ratePpm) ?? -1n,
   };
-  const errors = validateDeal(deal);
+  const errors = validateDeal(deal, baseCurrency);
   return { deal: hasErrors(errors) ? null : deal, errors };
 }
 

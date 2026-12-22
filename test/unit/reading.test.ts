@@ -203,7 +203,7 @@ describe('confirming a suggestion', () => {
     expect(t.promises).toHaveLength(0);
     await confirm(draft.id, { ...draft.promise, windowMonths: 24 });
     expect(t.promises).toEqual([expect.objectContaining({ contractId: 'contract-1', source: 'reading', sourceQuote: QUOTE, windowMonths: 24 })]);
-    expect(t.state.registerVersion).toBe(2);
+    expect(t.state.registerVersion).toBe(3);
     expect(t.drafts.get(draft.id)!.status).toBe('confirmed');
   });
 

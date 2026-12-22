@@ -66,7 +66,10 @@ export function formatRate(ratePpm: bigint): string {
 }
 
 function parseScaled(text: string, decimals: number): bigint | null {
-  const cleaned = text.replace(/[\s,$€£%]/g, '');
+  const typed = text.replace(/[\s$€£%]/g, '');
+  // A comma only groups thousands, so "600,50" is refused instead of being read as 60050.
+  if (typed.includes(',') && !/^\d{1,3}(,\d{3})+(\.\d*)?$/.test(typed)) return null;
+  const cleaned = typed.replace(/,/g, '');
   const match = /^(\d{1,12})(?:\.(\d*))?$/.exec(cleaned);
   if (!match) return null;
   const places = match[2] ?? '';
@@ -77,4 +80,5 @@ function parseScaled(text: string, decimals: number): bigint | null {
 /** These three read what a person typed. Null means it is not a valid number. */
 export const parseMoney = (text: string): bigint | null => parseScaled(text, 2);
 export const parsePercent = (text: string): bigint | null => parseScaled(text, 2);
-export const parseRate = (text: string): bigint | null => parseScaled(text, 6);
+/** A rate has no thousands to group, so "1,080" is not read as one thousand and eighty. */
+export const parseRate = (text: string): bigint | null => (text.includes(',') ? null : parseScaled(text, 6));

@@ -54,18 +54,12 @@ function SettingsForm({ data, onData, onReload, onDone }: PageProps & { onDone: 
     onData(result.data);
     onDone(true);
   }
-  async function reload() {
-    const ok = await onReload();
-    if (ok) onDone(false);
-    return ok;
-  }
-
   return (
     <>
       <PageTitle>Settings</PageTitle>
       <Approvers people={settings.approvers} onData={onData} />
       <form className="form" noValidate onSubmit={(event) => { event.preventDefault(); void save(); }}>
-        {failure && <SaveFailure failure={failure} onReload={reload} />}
+        {failure && <SaveFailure failure={failure} onReload={onReload} onReloaded={() => setFailure(null)} />}
         <Field label="Base currency" maxLength={3} value={currency} error={currencyError} hint="Changing it puts every acknowledgement out of date. The rates on contracts and deals are not changed." onChange={(v) => { setCurrency(v.toUpperCase()); setFailure(null); }} />
         <div>
           <Checkbox label="Contract reading is on" checked={readingOn} onChange={setReadingOn} />

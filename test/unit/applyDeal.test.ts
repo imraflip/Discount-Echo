@@ -157,6 +157,14 @@ describe('refusing to apply', () => {
   });
 });
 
+describe('an applied deal', () => {
+  it('cannot have its terms changed until the apply is undone', async () => {
+    await approve();
+    await apply();
+    await expect(saveTerms(caller, { seats: 10 })).rejects.toThrow('Undo apply before changing its terms');
+  });
+});
+
 describe('undoing the latest apply', () => {
   it('puts the register back exactly', async () => {
     await approve();

@@ -42,7 +42,7 @@ export function PromiseForm({ customer, contract, promise, data, onData, onReloa
   return (
     <form className="form form-wide" noValidate onSubmit={(event) => { event.preventDefault(); void save(); }}>
       <PageTitle>{promise ? `Edit promise for ${customer.name}` : `Promise for ${customer.name}`}</PageTitle>
-      {failure && <SaveFailure failure={failure} onReload={onReload} />}
+      {failure && <SaveFailure failure={failure} onReload={onReload} onReloaded={() => setFailure(null)} />}
       <div className="split">
         <div className="fields">
           <PromiseFields text={text} onChange={change} errorOf={shown.of} />

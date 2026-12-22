@@ -105,10 +105,10 @@ export function memoryStore() {
       deals.set(issueId, { id: randomUUID(), issueId, projectId, version: 1, deal });
       return true;
     },
-    updateDeal: async (issueId, version, deal) => {
+    updateDeal: async (issueId, version, deal, _by, projectId) => {
       const row = deals.get(issueId);
       if (!row || row.version !== version) return false;
-      deals.set(issueId, { ...row, version: version + 1, deal });
+      deals.set(issueId, { ...row, projectId: projectId ?? row.projectId, version: version + 1, deal });
       return true;
     },
     listAcknowledgements: async (dealId) => acknowledgements.filter((a) => a.dealId === dealId).reverse(),
@@ -157,7 +157,7 @@ export function fakeJira(permissions: Partial<JiraPermissions> = {}) {
     getPermissions: async () => allowed,
     createIssue: async () => ({ id: ISSUE, key: 'DEAL-9' }),
     addComment: async (issueId, body) => `c${comments.push({ issueId, body })}`,
-    findIssues: async (_p, ids) => ids.map((id) => ({ id, key: 'DEAL-9', summary: 'Renewal: Halden Freight', isDone: ticket.status !== 'To Do' })),
+    findIssues: async (_p, ids) => ids.map((id) => ({ id, key: 'DEAL-9', summary: 'Renewal: Halden Freight', isDone: ticket.status !== 'To Do', status: ticket.status })),
     getNames: async (ids) => new Map(ids.map((id) => [id, `Name of ${id}`])),
     searchPeople: async () => [],
   };

@@ -3,6 +3,7 @@ import {
   validateContract,
   validateCustomer,
   validatePromise,
+  sameName,
   type ContractTerms,
   type CustomerDetails,
   type PromiseTerms,
@@ -19,7 +20,7 @@ async function listOpenDeals({ store, jira }: Services, projectId: string): Prom
   const issues = new Map((await jira.findIssues(projectId, rows.map((r) => r.issueId))).map((i) => [i.id, i]));
   return rows.flatMap((row) => {
     const issue = issues.get(row.issueId);
-    return issue && !issue.isDone ? [{ issueKey: issue.key, summary: issue.summary, deal: row.deal }] : [];
+    return issue && !issue.isDone && issue.status !== 'Approved' ? [{ issueKey: issue.key, summary: issue.summary, deal: row.deal }] : [];
   });
 }
 
@@ -52,10 +53,14 @@ export async function getRegister(services: Services, caller: Caller): Promise<R
 
 type Kind = 'customer' | 'contract' | 'promise';
 
-/** The version goes up first, so older acknowledgements stop counting even if the change then fails. */
+/**
+ * The version goes up first, so older acknowledgements stop counting even if the change then fails, and again after,
+ * so nothing read in between still counts. Anything that can be refused is refused before this is called.
+ */
 async function changeRegister(services: Services, caller: Caller, kind: Kind, action: 'added' | 'edited' | 'removed', work: () => Promise<string>): Promise<string> {
   await services.store.raiseRegisterVersion(caller.projectId);
   const id = await work();
+  await services.store.raiseRegisterVersion(caller.projectId);
   await services.store.addEvent({ projectId: caller.projectId, accountId: caller.accountId, kind: `${kind}_${action}`, detail: { id } });
   return id;
 }
@@ -70,6 +75,9 @@ export async function saveCustomer(services: Services, caller: Caller, input: Ta
   const { store } = services;
   const { projectId, accountId } = caller;
   const { id, version, customer } = input;
+  const existing = await store.listCustomers(projectId);
+  if (id && !existing.some((c) => c.id === id && c.version === Number(version))) throw conflict();
+  if (existing.some((c) => c.id !== id && sameName(c.name, customer.name))) throw duplicateName();
   const savedId = await changeRegister(services, caller, 'customer', id ? 'edited' : 'added', async () => {
     if (!id) {
       const newId = await store.insertCustomer(projectId, customer, accountId);
@@ -86,12 +94,15 @@ export async function saveCustomer(services: Services, caller: Caller, input: Ta
 
 export async function saveContract(services: Services, caller: Caller, input: Target & { customerId: string; contract: ContractTerms }): Promise<RegisterData & { savedId: string }> {
   const access = await requireAdminister(services, caller);
-  const errors = validateContract(input.contract ?? ({} as ContractTerms), todayUtc());
+  const { baseCurrency } = await services.store.getSettings(caller.projectId);
+  const errors = validateContract(input.contract ?? ({} as ContractTerms), todayUtc(), baseCurrency);
   if (hasErrors(errors)) throw badInput(errors);
   const { store } = services;
   const { projectId, accountId } = caller;
   const { id, version, contract, customerId } = input;
-  if (!id && !(await store.listCustomers(projectId)).some((c) => c.id === customerId)) throw notFound('This customer');
+  const customers = await store.listCustomers(projectId);
+  if (!id && !customers.some((c) => c.id === customerId)) throw notFound('This customer');
+  if (id && findContract(customers, id)?.contract.version !== Number(version)) throw conflict();
   const savedId = await changeRegister(services, caller, 'contract', id ? 'edited' : 'added', async () => {
     if (!id) return store.insertContract(projectId, customerId, contract, accountId);
     if (!(await store.updateContract(projectId, id, Number(version), contract, accountId))) throw conflict();
@@ -122,7 +133,10 @@ export async function savePromise(services: Services, caller: Caller, input: Tar
   const { projectId, accountId } = caller;
   const { id, version, contractId } = input;
   const promise = cleanPromise(input.promise);
-  if (!id && !findContract(await store.listCustomers(projectId), contractId)) throw notFound('This contract');
+  const customers = await store.listCustomers(projectId);
+  if (!id && !findContract(customers, contractId)) throw notFound('This contract');
+  const promises = customers.flatMap((c) => c.contracts.flatMap((k) => k.promises));
+  if (id && !promises.some((p) => p.id === id && p.version === Number(version))) throw conflict();
   const savedId = await changeRegister(services, caller, 'promise', id ? 'edited' : 'added', async () => {
     if (!id) return store.insertPromise(projectId, contractId, { ...promise, source: 'manual', sourceQuote: null }, accountId);
     if (!(await store.updatePromise(projectId, id, Number(version), promise, accountId))) throw conflict();
@@ -135,6 +149,10 @@ export async function removeRow(services: Services, caller: Caller, kind: Kind, 
   const access = await requireAdminister(services, caller);
   const { store } = services;
   const remove = { customer: store.deleteCustomer, contract: store.deleteContract, promise: store.deletePromise }[kind];
+  const customers = await store.listCustomers(caller.projectId);
+  const contracts = customers.flatMap((c) => c.contracts);
+  const rows = { customer: customers, contract: contracts, promise: contracts.flatMap((c) => c.promises) }[kind];
+  if (!rows.some((r) => r.id === input.id && r.version === Number(input.version))) throw conflict();
   await changeRegister(services, caller, kind, 'removed', async () => {
     if (!(await remove.call(store, caller.projectId, String(input.id), Number(input.version)))) throw conflict();
     return input.id;

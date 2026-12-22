@@ -15,7 +15,9 @@ export interface PreviewHit {
 
 /** Runs the real engine with the draft in place, so the preview matches what saving would do. */
 export function previewPromise(data: RegisterData, contractId: string, promiseId: string | null, terms: PromiseTerms): PreviewHit[] {
-  const draft: CustomerPromise = { ...terms, id: DRAFT_ID, version: 0, source: 'manual', sourceQuote: null };
+  // An edit keeps what an applied deal already matched, so the preview must too.
+  const matched = data.customers.flatMap((c) => c.contracts.flatMap((k) => k.promises)).find((p) => p.id === promiseId)?.matched;
+  const draft: CustomerPromise = { ...terms, id: DRAFT_ID, version: 0, source: 'manual', sourceQuote: null, ...(matched ? { matched } : {}) };
   const customers: Customer[] = data.customers.map((customer) => ({
     ...customer,
     contracts: customer.contracts.map((contract) =>

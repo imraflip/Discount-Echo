@@ -63,7 +63,7 @@ export async function openTicket(page: Page, key: string): Promise<Frame> {
 export async function findDemoTicket(page: Page): Promise<string> {
   await page.goto(`${SITE}/jira/your-work`, { waitUntil: 'domcontentloaded' });
   const key = await page.evaluate(async (project) => {
-    const jql = encodeURIComponent(`project = ${project} AND summary ~ "Halden Freight" ORDER BY created DESC`);
+    const jql = encodeURIComponent(`project = ${project} AND summary ~ "Halden Freight" ORDER BY created ASC`);
     const response = await fetch(`/rest/api/3/search/jql?jql=${jql}&fields=summary&maxResults=1`);
     return ((await response.json()) as { issues?: { key: string }[] }).issues?.[0]?.key ?? null;
   }, PROJECT);

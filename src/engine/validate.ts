@@ -33,7 +33,15 @@ function checkCurrency(errors: FieldErrors, currency: unknown, ratePpm: unknown)
   if (!isBig(ratePpm, 1n, 1_000_000_000_000n)) errors.ratePpm = 'Enter a rate above 0.';
 }
 
-export function validateDeal(deal: Deal): FieldErrors {
+/** The base currency is worth exactly 1 of itself. Any other rate would silently change what is owed. */
+export const hasWrongBaseRate = (currency: string, ratePpm: bigint, baseCurrency: string): boolean =>
+  currency === baseCurrency && ratePpm !== 1_000_000n;
+
+function checkBaseRate(errors: FieldErrors, currency: string, ratePpm: bigint, baseCurrency: string | undefined): void {
+  if (baseCurrency && hasWrongBaseRate(currency, ratePpm, baseCurrency)) errors.ratePpm = `The rate for ${baseCurrency}, the base currency, is 1.`;
+}
+
+export function validateDeal(deal: Deal, baseCurrency?: string): FieldErrors {
   const errors: FieldErrors = {};
   if (!isText(deal.customerName, 200)) errors.customerName = 'Enter the customer name.';
   if (!isOneOf(deal.segment, SEGMENTS)) errors.segment = 'Choose a segment.';
@@ -48,6 +56,7 @@ export function validateDeal(deal: Deal): FieldErrors {
   }
   if (!isWhole(deal.paymentDays, 0, 365)) errors.paymentDays = 'Enter payment days from 0 to 365.';
   checkCurrency(errors, deal.currency, deal.ratePpm);
+  checkBaseRate(errors, deal.currency, deal.ratePpm, baseCurrency);
   return errors;
 }
 
@@ -66,7 +75,7 @@ export function validateCustomer(customer: CustomerDetails): FieldErrors {
   return errors;
 }
 
-export function validateContract(contract: ContractTerms, today: string): FieldErrors {
+export function validateContract(contract: ContractTerms, today: string, baseCurrency?: string): FieldErrors {
   const errors: FieldErrors = {};
   if (!isOneOf(contract.product, PRODUCTS)) errors.product = 'Choose a product.';
   if (!isWhole(contract.seats, 1, MAX_SEATS)) errors.seats = 'Enter at least 1 seat.';
@@ -81,6 +90,7 @@ export function validateContract(contract: ContractTerms, today: string): FieldE
   }
   if (!isWhole(contract.paymentDays, 0, 365)) errors.paymentDays = 'Enter payment days from 0 to 365.';
   checkCurrency(errors, contract.currency, contract.ratePpm);
+  checkBaseRate(errors, contract.currency, contract.ratePpm, baseCurrency);
   const periods = Array.isArray(contract.periods) ? contract.periods : [];
   if (
     periods.length === 0 ||

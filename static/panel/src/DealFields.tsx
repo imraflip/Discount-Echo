@@ -29,7 +29,7 @@ export function DetailFields({ form, errors, disabled, onChange, customers, base
       <Select label="Region" value={form.region} options={REGIONS} error={errors.region} disabled={disabled} onChange={(region) => onChange({ region })} />
       <Select label="Product" value={form.product} options={PRODUCTS} error={errors.product} disabled={disabled} onChange={(product) => onChange({ product })} />
       <Field label="List price per seat, per year" inputMode="decimal" value={form.listPriceCents} error={errors.listPriceCents} disabled={disabled} onChange={(listPriceCents) => onChange({ listPriceCents })} />
-      <Field label="Currency" maxLength={3} value={form.currency} error={errors.currency} disabled={disabled} onChange={(currency) => onChange({ currency: currency.toUpperCase() })} />
+      <Field label="Currency" maxLength={3} value={form.currency} error={errors.currency} disabled={disabled} onChange={(typed) => { const currency = typed.toUpperCase(); onChange(currency === baseCurrency ? { currency, ratePpm: '1.000000' } : { currency }); }} />
       <Field label={`Rate to ${baseCurrency}`} inputMode="decimal" value={form.ratePpm} error={errors.ratePpm} disabled={disabled} onChange={(ratePpm) => onChange({ ratePpm })} />
       <Field label="Payment days" inputMode="numeric" value={form.paymentDays} error={errors.paymentDays} disabled={disabled} onChange={(paymentDays) => onChange({ paymentDays })} />
     </div>

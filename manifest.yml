@@ -6,7 +6,7 @@ modules:
         function: panel-resolver
       viewportSize: large
       title: Discount Echo
-      icon: https://developer.atlassian.com/platform/forge/images/issue-panel-icon.svg
+      icon: resource:panel;icon.svg
   jira:projectPage:
     - key: discount-echo-register
       resource: register
@@ -14,6 +14,7 @@ modules:
         function: register-resolver
       layout: blank
       title: Discount Echo
+      icon: resource:register;icon.svg
   jira:workflowValidator:
     - key: discount-echo-check
       name: Discount Echo approval check

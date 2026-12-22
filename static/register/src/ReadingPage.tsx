@@ -149,7 +149,8 @@ function ReadingResult({ jobId, customer, baseCurrency, onData, onAgain, onBack 
   }
 
   const waiting = reading.drafts.filter((d) => d.status === 'suggested');
-  const markConfirmed = (id: string) => setReading({ ...reading, drafts: reading.drafts.map((d) => (d.id === id ? { ...d, status: 'confirmed' } : d)) });
+  // Built from the latest state, so two quick confirms do not undo each other on screen.
+  const markConfirmed = (id: string) => setReading((now) => now && { ...now, drafts: now.drafts.map((d) => (d.id === id ? { ...d, status: 'confirmed' } : d)) });
   return (
     <>
       <p role="status">

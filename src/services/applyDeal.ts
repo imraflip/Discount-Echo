@@ -110,6 +110,7 @@ async function runApply({ store }: Services, caller: Caller, row: AppliedRow): P
     }
   }
   await store.insertContract(projectId, plan.customer.id, plan.contract.terms, by, plan.contract.id);
+  await store.raiseRegisterVersion(projectId);
   if (await store.finishApplied(row.id, await store.getRegisterVersion(projectId))) {
     await store.addEvent({ projectId, issueId: caller.issueId, accountId: by, kind: 'deal_applied', detail: { id: row.id, promises: plan.matches.length } });
   }
@@ -208,6 +209,7 @@ export async function undoApply(services: Services, caller: Caller): Promise<voi
   if (contract) await store.deleteContract(projectId, contract.id, contract.version);
   const customer = plan.customer.created && checked.customers.find((c) => c.id === plan.customer.id);
   if (customer) await store.deleteCustomer(projectId, customer.id, customer.version);
+  await store.raiseRegisterVersion(projectId);
   if (await store.finishUndo(own.id, accountId)) {
     await store.addEvent({ projectId, issueId: caller.issueId, accountId, kind: 'apply_undone', detail: { id: own.id } });
   }

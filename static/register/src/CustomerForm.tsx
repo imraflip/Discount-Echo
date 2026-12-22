@@ -42,7 +42,7 @@ export function CustomerForm({ customer, data, onData, onReload, onSaved, onCanc
   return (
     <form className="form" noValidate onSubmit={(event) => { event.preventDefault(); void save(); }}>
       <PageTitle>{customer ? 'Edit customer' : 'Add customer'}</PageTitle>
-      {failure && <SaveFailure failure={failure} onReload={onReload} />}
+      {failure && <SaveFailure failure={failure} onReload={onReload} onReloaded={() => setFailure(null)} />}
       <Field label="Name" value={details.name} error={shown.of('name')} onChange={(v) => set('name', v)} />
       <div className="row">
         <Select label="Segment" value={details.segment} options={SEGMENTS} onChange={(v) => set('segment', v as CustomerDetails['segment'])} />

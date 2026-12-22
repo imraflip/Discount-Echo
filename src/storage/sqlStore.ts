@@ -1,5 +1,6 @@
 import { randomUUID } from 'node:crypto';
 import sql, { type UpdateQueryResponse } from '@forge/sql';
+import { nameKey } from '../engine';
 import type { Contract, ContractTerms, Customer, CustomerDetails, CustomerPromise, Deal, PricePeriod, PromiseMatch, PromiseTerms, Scope } from '../engine';
 import type { ReadingStatus } from '../shared/api';
 import { decode, encode } from '../shared/codec';
@@ -49,7 +50,6 @@ const text = (value: unknown): string => String(value);
 const count = (value: unknown): number => Number(value);
 const big = (value: unknown): bigint => BigInt(String(value));
 const now = (): string => new Date().toISOString();
-const nameKey = (name: string): string => name.trim().toLowerCase();
 
 /** (?, ?, ?), (?, ?, ?) for one INSERT of many rows. */
 const placeholders = (rows: Param[][]): string => rows.map((row) => `(${row.map(() => '?').join(', ')})`).join(', ');
@@ -352,7 +352,7 @@ export const sqlStore: Store = {
   },
 
   async listDeals(projectId) {
-    return (await select(`SELECT ${DEAL_COLUMNS} FROM deals WHERE project_id = ? ORDER BY updated_at DESC LIMIT 100`, projectId)).map(readDeal);
+    return (await select(`SELECT ${DEAL_COLUMNS} FROM deals WHERE project_id = ? ORDER BY updated_at DESC`, projectId)).map(readDeal);
   },
 
   async insertDeal(projectId, issueId, d, by) {
@@ -368,11 +368,11 @@ export const sqlStore: Store = {
     }
   },
 
-  async updateDeal(issueId, version, d, by) {
+  async updateDeal(issueId, version, d, by, projectId) {
     return (
       (await change(
-        'UPDATE deals SET account_name = ?, segment = ?, region = ?, product = ?, list_price_cents = ?, discount_bp = ?, seats = ?, term_months = ?, free_months = ?, payment_days = ?, currency = ?, rate_ppm = ?, version = version + 1, updated_by = ?, updated_at = ? WHERE issue_id = ? AND version = ?',
-        d.customerName.trim(), d.segment, d.region, d.product, d.listPriceCents, d.discountBp, d.seats, d.termMonths, d.freeMonths, d.paymentDays, d.currency, d.ratePpm, by, now(), issueId, version,
+        'UPDATE deals SET project_id = COALESCE(?, project_id), account_name = ?, segment = ?, region = ?, product = ?, list_price_cents = ?, discount_bp = ?, seats = ?, term_months = ?, free_months = ?, payment_days = ?, currency = ?, rate_ppm = ?, version = version + 1, updated_by = ?, updated_at = ? WHERE issue_id = ? AND version = ?',
+        projectId ?? null, d.customerName.trim(), d.segment, d.region, d.product, d.listPriceCents, d.discountBp, d.seats, d.termMonths, d.freeMonths, d.paymentDays, d.currency, d.ratePpm, by, now(), issueId, version,
       )) > 0
     );
   },
