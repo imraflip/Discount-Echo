@@ -13,10 +13,7 @@ export interface PageProps {
 /** Moves focus to the page title, so keyboard and screen reader users start at the top. */
 export function PageTitle({ children, actions }: { children: ReactNode; actions?: ReactNode }) {
   const ref = useRef<HTMLHeadingElement>(null);
-  useEffect(() => {
-    // Browsers refuse to move focus into a frame nobody has used yet, so the first page leaves it alone.
-    if (document.hasFocus()) ref.current?.focus({ preventScroll: true });
-  }, []);
+  useEffect(() => ref.current?.focus({ preventScroll: true }), []);
   return (
     <div className="page-title">
       <h2 ref={ref} tabIndex={-1}>{children}</h2>
